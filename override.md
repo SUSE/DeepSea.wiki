@@ -97,13 +97,13 @@ This can be repeated with any configuration data.  For examples, examine any of 
 
 ## Overriding Default Steps
 
-Many of the steps have alternate defaults.  All steps have a default.sls.  An alternate default state file has the prefix *default-*.  For example, the /srv/salt/ceph/osd/default.sls calls ceph-disk to create each OSD on a storage node.  In virtual or cloud environments, disks smaller than 10G may be preferred for certain experiments.  The default-small.sls provides this functionality.
+Many of the steps have alternate defaults.  All steps have a default.sls.  An alternate default state file has the prefix *default-*.
 
-To select this alternate default, 
+To select an alternate default
 
-* Edit the file /srv/pillar/ceph/stack/ceph/roles/storage.yml
+* Edit the file /srv/pillar/ceph/stack/ceph/cluster.yml
 
-* Add `osd_init: default-small`
+* Add `<some_init>: <some_value>`
 
 * Save the file
 
@@ -114,11 +114,11 @@ To verify the change, run
 # salt '*' pillar.items
 ```
 
-Note that the name of the variable to override is always defined in the init.sls.  In this example, /srv/salt/ceph/osd/init.sls contains
+Note that the name of the variable to override is always defined in the init.sls.
 
 ```
 include:
-  - .{{ salt['pillar.get']('osd_init', 'default') }}
+  - .{{ salt['pillar.get']('<any_init>', 'default') }}
 ```
 
-Salt will evaluate the Jinja expression and return either the value of *osd_init* or default.  Salt will then include a file relative to this file with an sls extension.
+Salt will evaluate the Jinja expression and return either the value of *<any_init>* or default.  Salt will then include a file relative to this file with an sls extension.
