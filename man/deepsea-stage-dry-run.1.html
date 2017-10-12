@@ -1,0 +1,125 @@
+<!-- Creator     : groff version 1.22.2 -->
+<!-- CreationDate: Thu Oct 12 07:39:24 2017 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p       { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       pre     { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       table   { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       h1      { text-align: center }
+</style>
+<title>deepsea-stage-dry-run</title>
+
+</head>
+<body>
+
+<h1 align="center">deepsea-stage-dry-run</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#OPTIONS">OPTIONS</a><br>
+<a href="#EXAMPLES">EXAMPLES</a><br>
+
+<hr>
+
+
+<h2>NAME
+<a name="NAME"></a>
+</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em">deepsea-stage-dry-run
+- Shows DeepSea stage execution steps</p>
+
+<h2>SYNOPSIS
+<a name="SYNOPSIS"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">deepsea stage
+dry-run [--help] [--hide-state-steps] [--only-visible-steps]
+<br>
+[--clear-cache] [--no-cache] <br>
+&lt;stage_name&gt;</p>
+
+<h2>DESCRIPTION
+<a name="DESCRIPTION"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Parses a
+DeepSea stage and generates a detailed report showing all
+steps in order of execution.</p>
+
+<p style="margin-left:11%; margin-top: 1em">This command
+can be used to understand what a stage will do, without
+actually running the stage. For instance, it shows the total
+number of steps; the type of each step, either <i>Runner,
+State,</i> or <i>Module;</i> in which minion each step will
+execute; and other relevant information.</p>
+
+<h2>OPTIONS
+<a name="OPTIONS"></a>
+</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>--help</b></p>
+
+<p style="margin-left:22%;">Shows the help message.</p>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>--hide-state-steps</b></p>
+
+<p style="margin-left:22%;">Disables the parsing of Salt
+state intermediate steps.</p>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>--only-visible-steps</b></p>
+
+<p style="margin-left:22%;">Only show steps that have
+<b>fire_event=True</b> in their Salt configuration.</p>
+
+<p style="margin-left:22%; margin-top: 1em">By default, all
+steps defined in each state file are shown. This option only
+takes effect if <b>--hide-state-steps</b> was not
+enabled.</p>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>--clear-cache</b></p>
+
+<p style="margin-left:22%;">Deletes all cache files that
+resulted from previous executions of this command.</p>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>--no-cache</b></p>
+
+<p style="margin-left:22%;">Disables caching of stage
+parsing results.</p>
+
+<h2>EXAMPLES
+<a name="EXAMPLES"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Show stage
+<b>0</b></p>
+
+<p style="margin-left:22%;"><b>deepsea stage dry-run
+ceph.stage.0</b></p>
+
+<p style="margin-left:11%; margin-top: 1em">Show stage
+<b>radosgw</b></p>
+
+<p style="margin-left:22%;"><b>deepsea stage dry-run
+ceph.stage.radosgw</b></p>
+<hr>
+</body>
+</html>

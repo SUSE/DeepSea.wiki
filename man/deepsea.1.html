@@ -1,0 +1,142 @@
+<!-- Creator     : groff version 1.22.2 -->
+<!-- CreationDate: Thu Oct 12 07:39:23 2017 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p       { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       pre     { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       table   { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       h1      { text-align: center }
+</style>
+<title>deepsea</title>
+
+</head>
+<body>
+
+<h1 align="center">deepsea</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#OPTIONS">OPTIONS</a><br>
+<a href="#COMMANDS">COMMANDS</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<h2>NAME
+<a name="NAME"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">DeepSea CLI</p>
+
+<h2>SYNOPSIS
+<a name="SYNOPSIS"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">deepsea
+[--version] [--help] [-l &lt;log_level&gt; |
+--log-level=&lt;log_level&gt;] <br>
+[--log-file=&lt;path&gt;] <br>
+&lt;command&gt; [&lt;args&gt;]</p>
+
+<h2>DESCRIPTION
+<a name="DESCRIPTION"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">DeepSea CLI is
+a command-line tool for running DeepSea stages and
+visualizing their execution progress.</p>
+
+<p style="margin-left:11%; margin-top: 1em">Two modes are
+supported for visualizing a stage&rsquo;s execution
+progress. <b><br>
+1) monitoring mode:</b> visualizes the execution progress of
+a DeepSea stage triggered by a <b>salt-run</b> command
+issued in another terminal session; and <b><br>
+2) stand-alone mode:</b> runs a DeepSea stage while
+providing real-time visualization of its component steps as
+they are executed.</p>
+
+<h2>OPTIONS
+<a name="OPTIONS"></a>
+</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>--help</b></p>
+
+<p style="margin-left:22%;">Shows the help message.</p>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>--version</b></p>
+
+<p style="margin-left:22%;">Show installed DeepSea
+version.</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>-l
+&lt;log_level&gt;, --log-level=&lt;log_level&gt;</b></p>
+
+<p style="margin-left:22%;">Sets log level. Possible values
+are: <b>info error debug silent</b></p>
+
+<p style="margin-left:22%; margin-top: 1em">Defaults to:
+<b>info</b></p>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>--log-file=&lt;path&gt;</b></p>
+
+<p style="margin-left:22%;">Sets the log file location.</p>
+
+<p style="margin-left:22%; margin-top: 1em">Defaults to
+<b>/var/log/deepsea.log</b></p>
+
+<h2>COMMANDS
+<a name="COMMANDS"></a>
+</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>monitor</b></p>
+
+<p style="margin-left:22%;">Starts the stage execution
+monitor. See <b>deepsea-monitor(1)</b></p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>stage
+run</b></p>
+
+<p style="margin-left:22%;">Runs a DeepSea stage and shows
+its execution progress. See <b>deepsea-stage-run(1)</b></p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>stage
+dry-run</b></p>
+
+<p style="margin-left:22%;">Shows the execution steps of a
+DeepSea stage. See <b>deepsea-stage-show(1)</b></p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>salt-run
+state.orch</b></p>
+
+<p style="margin-left:22%;"><b>stage run</b> alias. <br>
+Runs a DeepSea stage and shows its execution progress. See
+<b>deepsea-stage-run(1)</b></p>
+
+<h2>SEE ALSO
+<a name="SEE ALSO"></a>
+</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>deepsea.commands(1)</b></p>
+<hr>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!-- Creator     : groff version 1.22.2 -->
+<!-- CreationDate: Thu Oct 12 07:39:23 2017 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p       { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       pre     { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       table   { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       h1      { text-align: center }
+</style>
+<title>deepsea</title>
+
+</head>
+<body>
+
+<h1 align="center">deepsea</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#METHODS">METHODS</a><br>
+<a href="#FILES">FILES</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+<a href="#AUTHORS">AUTHORS</a><br>
+
+<hr>
+
+
+<h2>NAME
+<a name="NAME"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">deepsea
+minions</p>
+
+<h2>DESCRIPTION
+<a name="DESCRIPTION"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">For
+compatibility with other Salt solutions, <b>DeepSea</b> uses
+<i>deepsea_minions,</i> which constrains the targeting of
+Salt minions. By default DeepSea targets by grain using
+&rsquo;G@deepsea&rsquo;. For more information on salt
+targeting, check the <b>SEE ALSO</b> section.</p>
+
+<h2>METHODS
+<a name="METHODS"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Either
+reconfigure <i>deepsea_minions</i> to use any valid Salt
+target or apply grains to the desired minions. For
+example,</p>
+
+
+<p style="margin-left:17%; margin-top: 1em">deepsea_minions:
+&rsquo;*&rsquo;</p>
+
+<p style="margin-left:11%; margin-top: 1em">will target all
+Salt minions. Likewise,</p>
+
+
+<p style="margin-left:17%; margin-top: 1em">deepsea_minions:
+&rsquo;ses*&rsquo;</p>
+
+<p style="margin-left:11%; margin-top: 1em">will only
+target minions that begin with <b>ses.</b></p>
+
+<p style="margin-left:11%; margin-top: 1em">Alternatively,
+apply a grain to each minion and use the default
+deepsea_minions of <b>G@deepsea:*.</b> For example,</p>
+
+<p style="margin-left:17%; margin-top: 1em">salt -L
+node1.domain,node2.domain grains.append deepsea default salt
+-S 10.0.0.0/24 grains.append deepsea default</p>
+
+<p style="margin-left:11%; margin-top: 1em">will target the
+minions node1.domain and node2.domain in addition to all
+minions in the subnet 10.0.0.0/24. Grain selection works
+well in environments where Salt is installed on minions that
+follow no simple pattern.</p>
+
+<p style="margin-left:11%; margin-top: 1em">To remove a
+grain completely from a minion, run</p>
+
+<p style="margin-left:17%; margin-top: 1em">salt
+&rsquo;xyz.domain&rsquo; grains.delval deepsea
+destructive=True</p>
+
+<p style="margin-left:11%; margin-top: 1em">For more
+information on Salt grains see
+https://docs.saltstack.com/en/latest/topics/grains/</p>
+
+<h2>FILES
+<a name="FILES"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The file for
+<i>deepsea_minions</i> is
+/srv/pillar/ceph/deepsea_minions.sls.</p>
+
+<h2>SEE ALSO
+<a name="SEE ALSO"></a>
+</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em"><a href="https://docs.saltstack.com/en/latest/topics/targeting/">https://docs.saltstack.com/en/latest/topics/targeting/</a></p>
+
+<h2>AUTHORS
+<a name="AUTHORS"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Eric Jackson
+&lt;ejackson@suse.com&gt; <br>
+Jan Fajerski &lt;jfajerski@suse.com&gt;</p>
+<hr>
+</body>
+</html>
