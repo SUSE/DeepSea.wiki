@@ -81,7 +81,7 @@ The prerequisites are
 
 ## Manual Installation
 
-Edit /srv/pillar/ceph/deepea_minions.sls.  Set to use all minions:
+Edit /srv/pillar/ceph/deepsea_minions.sls.  Set to use all minions:
 
 ```
 deepsea_minions: '*'
