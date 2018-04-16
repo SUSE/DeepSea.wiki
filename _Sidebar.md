@@ -32,5 +32,5 @@
  * [deepsea-stage-dry-run.1](https://cdn.rawgit.com/wiki/SUSE/DeepSea/man/deepsea-stage-dry-run.1.html)
  * [deepsea-stage-run.1](https://cdn.rawgit.com/wiki/SUSE/DeepSea/man/deepsea-stage-run.1.html)
  * [deepsea-stages.7](https://cdn.rawgit.com/wiki/SUSE/DeepSea/man/deepsea-stages.7.html)
-
-
+6. Backporting
+ * [How to](#backporting)
