@@ -1,6 +1,6 @@
 ## What to backport
 
-We basically only backport fixes. New features will not be backported.
+We only backport bug-fixes. New features will not be backported.
 There is a 'needs backport' label which can be applied to a PR against master
 
 
