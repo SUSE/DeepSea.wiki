@@ -3,8 +3,6 @@
 We only backport bug-fixes. New features will not be backported.
 There is a 'needs backport' label which can be applied to a PR against master
 
-
-
 ## How to backport
 
 If you want to open a 'backport' for a given PR, you should follow some conventions
@@ -17,7 +15,7 @@ ID = 1000
 
 ## 1 - Create a named branch
 
-create a branch:
+Create a branch:
 
 (wip)backport-$pulrequest_id
 
