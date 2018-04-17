@@ -84,15 +84,6 @@ The igw role configures minions to be iSCSI gateways.
 
 The rgw role configures minions to be RadosGW gateways.
 
-### Special cases: mon and igw
-
-These two roles require addresses of the assigned minions to complete their configuration.  These files are already present, but must be included.  Use the same glob matching for role assignment, but specify the minion files in the stack directory.  For instance
-
-```
-role-mon/stack/default/ceph/minions/mon*.yml
-role-igw/stack/default/ceph/minions/xyz.domain.yml
-```
-
 ## Profile Assignment
 
 In Ceph, a single storage role would be insufficient to describe the many disk configurations available with the same hardware.  Therefore, stage 1 will generate multiple profiles when possible for the same storage node.  The administrator adds the *cluster* and *stack* related lines similar to the mon and igw roles.  
