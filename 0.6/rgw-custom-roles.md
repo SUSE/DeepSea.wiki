@@ -17,7 +17,7 @@ rgw_configurations:
       - {uid: "bar", name: "bar", email: "bar@bar.com"}
 
 ```
-
+**This section no longer accurate and preceded the ceph.conf.d implementation.  For current examples, see rgw.conf and rgw-ssl.conf in /srv/salt/ceph/configuration/files.**
 # RGW with SSL and non SSL on the same node
 RGW now has support for deploying both ssl and non ssl RGWs on the same node, for this we again make use of the custom roles feature
 
