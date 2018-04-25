@@ -320,3 +320,23 @@ Note that the name of the variable to override is always defined in the init.sls
 include:
   - .{{ salt['pillar.get']('stage_discovery', 'default') }}
 ```
+
+# Integration test scripts
+
+DeepSea comes with some integration test scripts under `qa/suites/`
+
+Each script starts with a comment block that explains how to use it. In
+general, the scripts assume they will be run in a pristine Salt environment. On
+the Salt master, install DeepSea (either via `make install` or by installing
+the deepsea and deepsea-qa packages), and then trigger the script on the Salt
+Master.
+
+The script will proceed to deploy Ceph in the Salt environment. If the
+deployment succeeds, the script will run some tests on it.
+
+The scripts are designed to (a) produce lots of output and (b) abort
+immediately if anything goes wrong. Often they are run via an automated testing
+framework like teuthology, which gathers the logs automatically. If you are
+running the script manually, it may be a good idea to execute the `script`
+command before running the script, to capture all the console output to a file
+for later analysis (see `man script` for more information).
