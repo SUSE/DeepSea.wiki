@@ -1,6 +1,6 @@
 # Appendix: Requirements
 
-A reverse chronological summary of implemented issues.  Although similar to a CHANGELOG, these include active issues in addition to completed issues.  
+A reverse chronological summary of implemented issues.  Although similar to a CHANGELOG, these include active issues in addition to completed issues.
 
 *This is an experiment.  This list would become the graveyard of why things are implmented.*
 

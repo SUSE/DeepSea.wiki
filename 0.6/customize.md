@@ -8,10 +8,11 @@ Some sites address problems differently.  If a step is addressed outside the sco
 
 * Create a no op file.  For example, to disable time synchronization, create /srv/salt/ceph/time/disabled.sls.  Enter the following:
 
-```
+```yaml
 disable time setting:
   test.nop
 ```
+
 * Save the file
 
 * Edit /srv/pillar/ceph/stack/global.yml
@@ -22,14 +23,14 @@ disable time setting:
 
 Verify by refreshing the pillar and running the step.
 
-```
-# salt '*' saltutil.pillar_refresh
-# salt 'admin.ceph' state.apply ceph.time
+```bash
+salt '*' saltutil.pillar_refresh
+salt 'admin.ceph' state.apply ceph.time
 ```
 
 The output will be
 
-```
+```bash
 admin.ceph:
   Name: disable time setting - Function: test.nop - Result: Clean
 
@@ -49,7 +50,7 @@ The behavior of /srv/salt/ceph/pool/default.sls creates an rbd image called *dem
 
 * Create /srv/salt/ceph/pool/custom.sls  Enter the following:
 
-```
+```yaml
 wait:
   module.run:
     - name: wait.out
@@ -75,7 +76,7 @@ archive1:
 
 The wait module will pause until the Ceph cluster does not have a status of HEALTH_ERR.  In fresh installations, a Ceph cluster may have this status until a sufficient number of OSDs become available and creation of pools has completed.
 
-The **rbd** command is not idempotent.  If the same creation command is rerun afer the image exists, the salt state will fail.  The unless statement prevents this.
+The **rbd** command is not idempotent.  If the same creation command is rerun after the image exists, the salt state will fail.  The unless statement prevents this.
 
 To call this custom file instead of the default, do the following:
 
@@ -85,10 +86,9 @@ To call this custom file instead of the default, do the following:
 
 * Save the file
 
-
 Verify by refreshing the pillar and running the step.
 
-```
+```bash
 # salt '*' saltutil.pillar_refresh
 # salt 'admin.ceph' state.apply ceph.pool
 ```
@@ -101,15 +101,16 @@ Another option is to change the variable in /srv/pillar/ceph/stack/ceph/roles/ma
 
 Sometimes the administrator needs a specific step to do something extra.  The recommendation is against directly modifying the state file which may complicate a future upgrade.
 
-Instead, create a seperate file to carry out the additional tasks identical to [Replacing a Step](Replacing a Step).  Name the file something descriptive.  For example, if the administrator wants the two rbd images in addition to the demo image, name the file archive.sls.  Next,
+Instead, create a separate file to carry out the additional tasks identical to [Replacing a Step](Replacing a Step).  Name the file something descriptive.  For example, if the administrator wants the two rbd images in addition to the demo image, name the file archive.sls.  Next,
 
 * Create /srv/salt/ceph/pool/custom.sls.  Enter the following:
 
-```
+```yaml
 include:
   - .archive
   - .default
 ```
+
 * Save the file
 
 Perform the same steps as before.
@@ -122,9 +123,9 @@ Perform the same steps as before.
 
 Verify by refreshing the pillar and running the step.
 
-```
-# salt '*' saltutil.pillar_refresh
-# salt 'admin.ceph' state.apply ceph.pool
+```bash
+salt '*' saltutil.pillar_refresh
+salt 'admin.ceph' state.apply ceph.pool
 ```
 
 ### Salt Include Precedence
@@ -143,22 +144,23 @@ Since the goal is to run a task on a set of minions, different files are necessa
 
 * Create /srv/salt/ceph/logrotate/init.sls.  Enter the following:
 
-```
+```yaml
 rotate logs:
   cmd.run:
     - name: "/usr/sbin/logrotate /etc/logrotate.conf"
 ```
+
 Verify that the command works on a minion.
 
-```
-# salt 'admin.ceph' state.apply ceph.logrotate
+```bash
+salt 'admin.ceph' state.apply ceph.logrotate
 ```
 
 The second file is an orchestration file.  Since this should run before all other provisioning steps, add this file to the Prep stage also known as Stage 0.  Do the following:
 
 * Create /srv/salt/ceph/stage/prep/logrotate.sls.  Enter the following:
 
-```
+```yaml
 logrotate:
   salt.state:
     - tgt: '*'
@@ -169,15 +171,15 @@ logrotate:
 
 Verify that the orchestration file works.
 
-```
-# salt-run state.orch ceph.stage.prep.logrotate
+```bash
+salt-run state.orch ceph.stage.prep.logrotate
 ```
 
 The last file is the custom one which includes the additional step with the original steps.
 
 * Create /srv/salt/ceph/stage/prep/custom.sls.  Enter the following:
 
-```
+```yaml
 include:
   - .logrotate
   - .master
@@ -196,8 +198,8 @@ Finally, override the default behavior.
 
 Verify that Stage 0 works
 
-```
-# salt-run state.orch ceph.stage.0
+```bash
+salt-run state.orch ceph.stage.0
 ```
 
 Note that the global.yml file is chosen and not the /srv/pillar/ceph/stack/ceph/cluster.yml.  During the Prep stage, no minion belongs to the ceph cluster and will not have access to any settings in cluster.yml.

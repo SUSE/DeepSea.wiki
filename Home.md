@@ -16,13 +16,13 @@ For more information see [Salt](https://docs.saltstack.com/en/latest/) and [Ceph
 
 DeepSea tries to be as flexible as necessary but with a desire to make the difficult possible.  Those new to both Salt and Ceph should be able to have a working Ceph cluster without too much effort.  That effort should go to understanding Ceph and whether to customize Salt.  The default configuration of DeepSea accommodates those that are not system administrators.
 
-Not everyone agrees.  Some feel strongly that package and in particular, kernel updates should be left to the administrator.  Others feel that SSL is a must that should be mandatory.  These groups of users are supported but require additional configuration steps and are not the default.  
+Not everyone agrees.  Some feel strongly that package and in particular, kernel updates should be left to the administrator.  Others feel that SSL is a must that should be mandatory.  These groups of users are supported but require additional configuration steps and are not the default.
 
 ## Salt
 
-For those completely unfamiliar with Salt, think of the use of Salt as a collection of modularized shell scripts with colorful output.  Another noteworthy behavior is that Salt is asynchronous in the common case.  In other words, running many Salt commands is similar to backgrounding a process although the command line client will wait for a response.  Some admins will find this initially unsettling.  One solution is to use the [deepsea cli](https://cdn.rawgit.com/wiki/SUSE/DeepSea/man/deepsea.1.html). 
- 
-Salt has standard locations and some naming conventions.  The configuration data for your Salt cluster is kept in /srv/pillar.  The files representing the various tasks are called state files or sls files.  These are kept in /srv/salt.  
+For those completely unfamiliar with Salt, think of the use of Salt as a collection of modularized shell scripts with colorful output.  Another noteworthy behavior is that Salt is asynchronous in the common case.  In other words, running many Salt commands is similar to backgrounding a process although the command line client will wait for a response.  Some admins will find this initially unsettling.  One solution is to use the [deepsea cli](https://cdn.rawgit.com/wiki/SUSE/DeepSea/man/deepsea.1.html).
+
+Salt has standard locations and some naming conventions.  The configuration data for your Salt cluster is kept in /srv/pillar.  The files representing the various tasks are called state files or sls files.  These are kept in /srv/salt.
 
 Two other important locations are /srv/module/runners and /srv/salt/_modules.  The former holds python scripts known as runners.  These run in a particular context on the Salt master.  The latter are user defined modules.  These modules are also python scripts but the return values are important.  Also, the modules only run on the minions.  The minion is the daemon or agent that carries out the tasks from the master.
 
@@ -32,18 +32,19 @@ For Ceph newcomers, imagine the following challenge: given a random assortment o
 
 DeepSea does not promise an optimal configuration out of the box either.  The goal is a working system and then incremental or significant reconfigurations until your ideal Ceph cluster is found.
 
-For all this to happen though, much must be automated.  The tedious collecting of all device names for every disk, the possibilities of a minion becoming any or several roles and a dozen checks that meet prerequisites to prevent misery of landing in dead end configurations are part of DeepSea. 
+For all this to happen though, much must be automated.  The tedious collecting of all device names for every disk, the possibilities of a minion becoming any or several roles and a dozen checks that meet prerequisites to prevent misery of landing in dead end configurations are part of DeepSea.
 
-The other aspect is that one size does not fit all.  As much as DeepSea tries to predict popular configurations, many sites will need to customize something.  This philosphy permeates the entire project.  Every single Salt state and orchestration can be altered, customized or disabled.  No administrator needs to struggle with fighting a framework.  If some part does too much or not enough, DeepSea supports custom modifications that survive upgrades.  If some part does the wrong thing entirely, disable it.  That is completely acceptable.
+The other aspect is that one size does not fit all.  As much as DeepSea tries to predict popular configurations, many sites will need to customize something.  This philosophy permeates the entire project.  Every single Salt state and orchestration can be altered, customized or disabled.  No administrator needs to struggle with fighting a framework.  If some part does too much or not enough, DeepSea supports custom modifications that survive upgrades.  If some part does the wrong thing entirely, disable it.  That is completely acceptable.
 
 # Ceph Lifecycle
 
 An explanation of the fresh installation and day to day management of Ceph.
 
 ## Stages
+
 With the purpose of DeepSea to save the administrator time and confidently perform complex operations on a Ceph cluster, this idea has driven a few choices.  Before presenting those choices, some observations are necessary.
 
-All software has configuraton.  Sometimes the default is sufficient.  This is not the case with Ceph.  Ceph is flexible almost to a fault.  Reducing this complexity would force administrators into preconceived configurations.  Several of the existing Ceph solutions for an installation create a demonstration cluster of three nodes.  However, the most interesting features of Ceph require more.  
+All software has configuration.  Sometimes the default is sufficient.  This is not the case with Ceph.  Ceph is flexible almost to a fault.  Reducing this complexity would force administrators into preconceived configurations.  Several of the existing Ceph solutions for an installation create a demonstration cluster of three nodes.  However, the most interesting features of Ceph require more.
 
 The steps necessary to provision the servers, collect the configuration, configure and deploy Ceph are mostly the same.  However, this does not address managing the separate functions.  For day to day operations, the ability to trivially add hardware to a given function and remove it gracefully is a requirement.
 
@@ -65,7 +66,7 @@ The Salt commands use the files stored in the various subdirectories in /srv/sal
 
 # Ceph Installation
 
-Installing and modifying a Ceph cluster are no different in DeepSea.  
+Installing and modifying a Ceph cluster are no different in DeepSea.
 
 ## Prerequisites
 
@@ -83,12 +84,13 @@ The prerequisites are
 
 Edit /srv/pillar/ceph/deepsea_minions.sls.  Set to use all minions:
 
-```
+```yaml
 deepsea_minions: '*'
 ```
-Run each of these commands.  Investigate any errors.  Normal issues include repositories not correctly configured on all minions.  
 
-```
+Run each of these commands.  Investigate any errors.  Normal issues include repositories not correctly configured on all minions.
+
+```bash
 salt '*' test.ping
 salt-run state.orch ceph.stage.0
 salt-run state.orch ceph.stage.1
@@ -96,35 +98,35 @@ salt-run state.orch ceph.stage.1
 
 The Stage 0 command will take the longest.  DeepSea updates the Salt master and then the remaining minions in parallel.  Once Stage 1 has completed, create a *policy.cfg*.  The simplest example is in the [man page](https://cdn.rawgit.com/wiki/SUSE/DeepSea/man/deepsea-policy.cfg.5.html).  Otherwise, try the example in */usr/share/doc/packages/deepsea/examples/policy.cfg-rolebased*.  Edit or copy the file to */srv/pillar/ceph/proposals/policy.cfg*.  In either case, change the minion names to match your existing minions.
 
-```
+```bash
 salt-run state.orch ceph.stage.2
 salt '*' pillar.items
 ```
 
 Note the role assignments and that storage nodes have a data structure for the OSDs.  If a role assignment is missing or a storage node seems to be lacking, try either of
 
-```
+```bash
 salt-run push.proposal
 salt-run -l debug push.proposal
 ```
 
 Warnings are produced if the policy.cfg has unmatching lines.  The debug is detailed but does show all source and destination files for the Salt configuration.
 
-```
+```bash
 salt-run state.orch ceph.stage.3
 ceph -s
 ```
 
-Stage 3 will take some time initially since Ceph is installed.  The amount of time for setting up the storage nodes is relative to the size of the storage node.  All storage nodes are setup in parallel, but the individual disks are created sequentially.  A thirty drive server takes much longer than two virtual disks in a VM.  
+Stage 3 will take some time initially since Ceph is installed.  The amount of time for setting up the storage nodes is relative to the size of the storage node.  All storage nodes are setup in parallel, but the individual disks are created sequentially.  A thirty drive server takes much longer than two virtual disks in a VM.
 
-```
+```bash
 salt-run state.orch ceph.stage.4
 salt-run state.orch ceph.stage.5
 ```
 
 Stage 4 will run every service but if no roles are assigned then nothing is done.  All services have their own orchestration that can be run directly.  These are
 
-```
+```bash
 salt-run state.orch ceph.stage.iscsi
 salt-run state.orch ceph.stage.cephfs
 salt-run state.orch ceph.stage.radosgw
@@ -132,7 +134,7 @@ salt-run state.orch ceph.stage.ganesha
 salt-run state.orch ceph.stage.openattic
 ```
 
-Stage 5  will normally take less than a minute.  The notable exception is when a storage node is decommisioned.  The OSDs gracefully empty before completing their removal.  Between cluster activity, available network bandwidth and the number of PGs to migrate, this operation can take considerably longer.
+Stage 5  will normally take less than a minute.  The notable exception is when a storage node is decommissioned.  The OSDs gracefully empty before completing their removal.  Between cluster activity, available network bandwidth and the number of PGs to migrate, this operation can take considerably longer.
 
 ## Custom Profiles
 
@@ -144,7 +146,7 @@ To create custom hardware profiles, see `salt-run proposal.help`.  Edit the *pol
 
 One of the downsides of the current orchestrations is the unnerving silence during the process.  For first time users, whether Salt is working or hung seems no different.  Either of these sets of commands give feedback by watching the Salt event bus while the orchestration is running.  Choose your preference:
 
-```
+```bash
 deepsea salt-run state.orch ceph.stage.0
 deepsea salt-run state.orch ceph.stage.1
 deepsea salt-run state.orch ceph.stage.2
@@ -153,7 +155,7 @@ deepsea salt-run state.orch ceph.stage.4
 deepsea salt-run state.orch ceph.stage.5
 ```
 
-```
+```bash
 deepsea stage run ceph.stage.0
 deepsea stage run ceph.stage.1
 deepsea stage run ceph.stage.2
@@ -173,13 +175,13 @@ The default reactor configuration will only run Stages 0 and 1.  This allows tes
 When the first salt-minion starts, Stage 0 will begin.  A lock prevents multiple instances.  When all minions complete Stage 0, Stage 1 will begin.
 
 When satisfied with the operation, change the last line in the reactor.conf
-from 
+from
 
-`   - /srv/salt/ceph/reactor/discovery.sls`
+`- /srv/salt/ceph/reactor/discovery.sls`
 
 to
 
-`   - /srv/salt/ceph/reactor/all_stages.sls`
+`- /srv/salt/ceph/reactor/all_stages.sls`
 
 ### Caution
 
@@ -189,36 +191,36 @@ Experimentation with the reactor is known to cause frustration.  Salt cannot per
 
 When experimenting and learning about Ceph, starting over is sometimes the best route.  To reset DeepSea to the end of Stage 1 but with your policy.cfg left intact, run the following commands:
 
-```
+```bash
 salt-run disengage.safety
 salt-run state.orch ceph.purge
 ```
 
-The safety serves to prevent the accidental destruction of a cluster and will engage automatically after one minute.  
+The safety serves to prevent the accidental destruction of a cluster and will engage automatically after one minute.
 
 ## Reinstallation
 
-When a role is removed from a minion, the objective is to undo all changes related to that role.  For most roles, this is simple.  An exception relates to package dependencies.  When a package is uninstalled, the dependencies are not.  
+When a role is removed from a minion, the objective is to undo all changes related to that role.  For most roles, this is simple.  An exception relates to package dependencies.  When a package is uninstalled, the dependencies are not.
 
-With regards to storage nodes, a removed OSD will appear as blank drive.  The related tasks overwrite the beginning of the filesystems and remove backup partitions in addition to wiping the partition tables.  
+With regards to storage nodes, a removed OSD will appear as blank drive.  The related tasks overwrite the beginning of the filesystems and remove backup partitions in addition to wiping the partition tables.
 
 Disk drives previously configured by other methods, such as ceph-deploy, may still contain partitions.  DeepSea will not automatically destroy these.  Currently, the administrator must reclaim these drives.
 
 # Customizations
 
-Default settings and individual steps can be overridden.  
+Default settings and individual steps can be overridden.
 
 ## Inspecting the Configuration
 
 To view the current Salt configuration, run
 
-```
-# salt '*' pillar.items
+```bash
+salt '*' pillar.items
 ```
 
 The output for a single minion will be similar to the following:
 
-```
+```yaml
     ----------
     available_roles:
         - storage
@@ -274,7 +276,7 @@ These settings are the default created by Stage1, Stage 2 and the policy.cfg.  T
 
 The astute may have already noticed that the orchestration arguments match the directory pathnames.  For instance, `salt-run state.orch ceph.stage.0` is executing the contents of */srv/salt/ceph/stage/0*.  The Salt base */srv/salt/* is prepended to the argument after converting the dots to slashes.  This is true for regular Salt commands. For instance, `salt '*' state.apply ceph.sync` is found in */srv/salt/ceph/sync*.
 
-Now this is only true for the **salt-run state.orch** and **salt <target> state.apply** commands.  Any other **salt-run** or **salt** commands come from DeepSea or Salt.  For the full list, see [here](https://cdn.rawgit.com/wiki/SUSE/DeepSea/man/deepsea-commands.7.html)
+Now this is only true for the **salt-run state.orch** and **salt \<target\> state.apply** commands.  Any other **salt-run** or **salt** commands come from DeepSea or Salt.  For the full list, see [here](https://cdn.rawgit.com/wiki/SUSE/DeepSea/man/deepsea-commands.7.html)
 
 ## Overriding Default Settings
 
@@ -288,18 +290,18 @@ If any data is incorrect for your environment, override it.  For instance, if th
 
 To verify the change, run
 
-```
+```bash
 # salt '*' saltutil.pillar_refresh
 # salt '*' pillar.items
 ```
 
-This can be repeated with any configuration data.  For examples, examine any of the files under /srv/pillar/ceph/stack/default.  
+This can be repeated with any configuration data.  For examples, examine any of the files under /srv/pillar/ceph/stack/default.
 
 ## Overriding Default Steps
 
-Many of the steps and stages have alternate defaults.  All have a default.sls.  An alternate default state file has the prefix *default-*.  For example, the /srv/salt/ceph/stage/1/default-notimeout.sls will wait forever for the minions to be ready before continuing.  This is necessary in some virtual or cloud environments. 
+Many of the steps and stages have alternate defaults.  All have a default.sls.  An alternate default state file has the prefix *default-*.  For example, the /srv/salt/ceph/stage/1/default-notimeout.sls will wait forever for the minions to be ready before continuing.  This is necessary in some virtual or cloud environments.
 
-To select this alternate default, 
+To select this alternate default,
 
 * Edit the file /srv/pillar/ceph/stack/ceph/global.yml
 
@@ -309,14 +311,14 @@ To select this alternate default,
 
 To verify the change, run
 
-```
+```bash
 # salt '*' saltutil.pillar_refresh
 # salt '*' pillar.items
 ```
 
 Note that the name of the variable to override is always defined in the init.sls.  In this example, /srv/salt/ceph/stage/1/init.sls contains
 
-```
+```yaml
 include:
   - .{{ salt['pillar.get']('stage_discovery', 'default') }}
 ```

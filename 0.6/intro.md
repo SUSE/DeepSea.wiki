@@ -12,7 +12,7 @@ The traditional method for deploying Ceph is ceph-deploy http://docs.ceph.com/do
 
 The goal of DeepSea is to save the administrator time and confidently perform complex operations on a Ceph cluster.  This idea has driven a few choices.  Before presenting those choices, some observations are necessary.
 
-All software has configuraton.  Sometimes the default is sufficient.  This is not the case with Ceph.  Ceph is flexible almost to a fault.  Reducing this complexity would force administrators into preconceived configurations.  Several of the existing Ceph solutions for an installation create a demonstration cluster of three nodes.  However, the most interesting features of Ceph require more.  
+All software has configuration.  Sometimes the default is sufficient.  This is not the case with Ceph.  Ceph is flexible almost to a fault.  Reducing this complexity would force administrators into preconceived configurations.  Several of the existing Ceph solutions for an installation create a demonstration cluster of three nodes.  However, the most interesting features of Ceph require more.
 
 One aspect of configuration management tools is accessing the data such as addresses and device names of the individual servers.  For a distributed storage system such as Ceph, that aggregate can run into the hundreds.  Collecting the information and entering the data manually into a configuration management tool is prohibitive and error prone.
 
@@ -29,7 +29,7 @@ While many sites will provide their own provisioning of servers, the various vir
 Considering the wide range of supported hardware by Ceph, use Salt to interrogate each of the servers and collect the necessary information for configuring Ceph.
 
 * **Stage 2 Configure**
-Since Salt is the mechanism for configuring, deploying and managing Ceph, Salt requires this configuration data in a particular format.  
+Since Salt is the mechanism for configuring, deploying and managing Ceph, Salt requires this configuration data in a particular format.
 
 * **Stage 3 Deploy**
 Create the basic Ceph system consisting of monitors and storage nodes.
@@ -56,8 +56,8 @@ Essentially, that is all there is to DeepSea.  DeepSea uses Stages to implement 
 ## Salt
 
 For those completely unfamiliar with Salt, think of the use of Salt as a collection of modularized shell scripts with colorful output.  Another noteworthy behavior is that Salt is asynchronous in the common case.  In other words, running many Salt commands is similar to backgrounding a process although the command line client will wait for a response.  Some admins will find this initially unsettling.
- 
-Salt has standard locations and some naming conventions.  The configuration data for your Salt cluster is kept in /srv/pillar.  The files representing the various tasks are called state files or sls files.  These are kept in /srv/salt.  
+
+Salt has standard locations and some naming conventions.  The configuration data for your Salt cluster is kept in /srv/pillar.  The files representing the various tasks are called state files or sls files.  These are kept in /srv/salt.
 
 Two other important locations are /srv/module/runners and /srv/salt/_modules.  The former holds python scripts known as runners.  These run in a particular context on the Salt master.  The latter are user defined modules.  These modules are also python scripts but the return values are important.  Also, the modules only run on the minions.  The minion is the daemon or agent that carries out the tasks from the master.
 
@@ -66,4 +66,3 @@ Two other important locations are /srv/module/runners and /srv/salt/_modules.  T
 In an effort to separate namespaces, DeepSea uses /srv/pillar/ceph and /srv/salt/ceph.  The discovery stage stores the collected configuration data in a subdirectory under /srv/pillar/ceph. The configure stage aggregates this data according to the wishes of the admin and stores the result in an external pillar.  The data is now available for Salt commands and processes.
 
 The Salt commands use the files stored in the various subdirectories in /srv/salt/ceph.  Although all the files have an sls extension, the formats differ.  To prevent confusion, all sls files in a subdirectory are of one kind.  For example, /srv/salt/ceph/stage contains orchestration files that are executed by the **salt-run state.orchestrate** command.  Another example is /srv/salt/ceph/admin.  These files are executed by the **salt** *target* **state.apply** command.  Most subdirectories follow the latter example.
-

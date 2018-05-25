@@ -21,14 +21,13 @@ Create a branch:
 
 ## 2 - Cherry-picking
 
-Find the sha of your original pullrequest and perform
+Find the sha of your original pull request and perform
 
 $ git cherry-pick -x $sha
 
+## 3 - Create the pull request
 
-## 3 - Create the pullrequest
-
-After pushing the branch etc, please open a pullrequest against
+After pushing the branch etc, please open a pull request against
 the target branch.
 
 Github will autofill the subject _and_ the body of the PR when you select the
@@ -44,7 +43,7 @@ backport of #$ID
 
 ## Labels
 
-When the backport pullrequest is merged, the 'needs backport' label can be removed from the original pullrequest.
+When the backport pull request is merged, the 'needs backport' label can be removed from the original pull request.
 
 ## Internal bug referencing
 
@@ -58,4 +57,4 @@ You don't need to assign any milestone to the backport.
 
 ## Irregular backporting (Exceptions)
 
-When there is no master pullrequest to cherry-pick from, please add a proper description in the PR body.
+When there is no master pull request to cherry-pick from, please add a proper description in the PR body.
