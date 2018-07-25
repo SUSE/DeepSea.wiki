@@ -204,9 +204,70 @@ With regards to storage nodes, a removed OSD will appear as blank drive.  The re
 
 Disk drives previously configured by other methods, such as ceph-deploy, may still contain partitions.  DeepSea will not automatically destroy these.  Currently, the administrator must reclaim these drives.
 
+## Replacing an OSD
+
+When replacing the physical drive of an OSD, the first step is to remove the OSD from the minion.  Run
+
+*This command will be available when [#1216](https://github.com/SUSE/DeepSea/pull/1216) is merged*
+```
+# salt-run replace.osd ID
+```
+The ID will remain in the Ceph crush map marked as _destroyed_.
+
+After replacing the physical drive, modify the configuration of the minion. The two methods are manual and automated.
+
+### Manual configuration
+
+Find the renamed yaml file for the minion.  For example, the file for the minion, _data1.ceph_ is /srv/pillar/ceph/stack/default/ceph/minions/data1.ceph.yml-replace.  Copy the file to the original name and replace the device with the new device name.  Consider using `salt 'minion' osd.report` to identify the device that has been removed.
+
+For instance, if the data1.ceph.yml file contains
+
+```yaml
+ceph:
+  storage:
+    osds:
+      /dev/disk/by-id/cciss-360022480cb238bb6367d4f1ad304353d:
+        format: bluestore
+      /dev/disk/by-id/cciss-3600508b1001c93595b70bd0fb700ad38:
+        format: bluestore
+      /dev/disk/by-id/cciss-360022480542201aae7398ff096e6d06f:
+        format: bluestore
+```
+
+replace the old device entry with the new
+```yaml
+ceph:
+  storage:
+    osds:
+      /dev/disk/by-id/cciss-360022480cb238bb6367d4f1ad304353d:
+        format: bluestore
+      /dev/disk/by-id/cciss-3600508b1001c7c24c537bdec8f3a698f:
+        format: bluestore
+      /dev/disk/by-id/cciss-360022480542201aae7398ff096e6d06f:
+        format: bluestore
+```
+
+### Automated configuration
+
+While the default profile for Stage 1 may work for the simplest setups, this stage can be customized.  See [default-nvme.sls](https://github.com/SUSE/DeepSea/blob/master/srv/salt/ceph/stage/discovery/default-nvme.sls).  Create your custom Stage 1 and set `stage_discovery: your_custom_name` in the global.yml file.
+
+Run Stage 1 to generate the new configuration file.
+
+```
+# salt-run state.orch ceph.stage.1
+```
+
+After the manual or automated configuration is complete, run Stage 2 to update the Salt configuration
+
+```
+# salt-run state.orch ceph.stage.2
+```
+
+
+
 # Customizations
 
-Default settings and individual steps can be overridden.  
+Default settings and individual steps can be overridden.
 
 ## Inspecting the Configuration
 
