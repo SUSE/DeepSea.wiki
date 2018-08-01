@@ -1,7 +1,8 @@
 ## What to backport
 
 We only backport bug-fixes. New features will not be backported.
-There is a 'needs backport' label which can be applied to a PR against master
+There is a 'needs backport' label which can be applied to a PR against master.
+Usually backports are created once the origin PR is merged. The reason for this is that you'd have to adjust your backport everytime something changes in the origin PR which is error-prone and can get confusing very quickly.
 
 ## How to backport
 
@@ -13,7 +14,7 @@ Example PR:
 
 ID = 1000
 
-## 1 - Create a named branch
+## 1 - Create a named branch from the target branch (e.g. SES5)
 
 Create a branch:
 
@@ -21,7 +22,7 @@ Create a branch:
 
 ## 2 - Cherry-picking
 
-Find the sha of your original pullrequest and perform
+Find the sha of your commits in the original pull request and perform:
 
 $ git cherry-pick -x $sha
 
