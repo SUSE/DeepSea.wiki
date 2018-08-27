@@ -2,7 +2,7 @@
 
 We organize the tests in 'tiers'.
 
-Tier 1)
+## Tier 1)
 
 Runs tests for all major components:
 
@@ -27,7 +27,7 @@ In addition to testing base components we also have tests for operations.
 * openstack
 
 
-Tier 2)
+## Tier 2)
 
 Tier two holds a set of tests that are long-running and or expected to fail ( for different reasons ).
 
