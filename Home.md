@@ -208,7 +208,6 @@ Disk drives previously configured by other methods, such as ceph-deploy, may sti
 
 When replacing the physical drive of an OSD, the first step is to remove the OSD from the minion.  Run
 
-*This command will be available when [#1216](https://github.com/SUSE/DeepSea/pull/1216) is merged*
 ```
 # salt-run replace.osd ID
 ```
@@ -261,6 +260,11 @@ After the manual or automated configuration is complete, run Stage 2 to update t
 
 ```
 # salt-run state.orch ceph.stage.2
+```
+
+To deploy the just replaced OSD run
+```
+# salt-run state.orch ceph.stage.3
 ```
 
 
