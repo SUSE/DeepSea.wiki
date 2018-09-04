@@ -4,6 +4,10 @@ We organize the tests in 'tiers'.
 
 ## Tier 1)
 
+Spins a cluster and runs the existing functional tests on it.
+
+## Tier 2)
+
 Runs tests for all major components:
 
 * mds
@@ -28,7 +32,7 @@ In addition to testing base components we also have tests for operations:
 
 The idea is for Tier 1 to hold only those tests that are known to reliably produce meaningful results within a relatively short time.
 
-## Tier 2)
+## Tier 3)
 
 Tier two holds a set of tests that provide more in-depth coverage, but are not suitable for inclusion in the Tier 1 CI because they either take too long to run or are prone to failure (for various reasons).
 
