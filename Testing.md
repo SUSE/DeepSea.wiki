@@ -1,10 +1,12 @@
-# GitHub Pull Requests (short)
+# Triggering Tests in GitHub Pull Requests (short)
 
 First, do `@susebot run teuthology` (triggers a single "generalist" integration test job).
 
 If that passes, do `@susebot run teuthology suse/tier2` (triggers a suite of integration tests)
 
 To run both of these at once, use `@susebot run teuthology suse`.
+
+Read the rest of this wiki page for more details on this topic.
 
 # How the Integration Tests Are Organized
 
