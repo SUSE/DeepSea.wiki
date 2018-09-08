@@ -8,9 +8,11 @@ To run both of these at once, use `@susebot run teuthology suse`.
 
 Read the rest of this wiki page for more details on this topic.
 
-# How the Integration Tests Are Organized
+# What Are These Tests? What Do They Do?
 
-We organize the tests in 'tiers'.
+The tests discussed here are integration tests. Each test runs in its own set of VMs and deploys a Ceph cluster by running DeepSea stages.
+
+The tests are organized into 'tiers'.
 
 ## Tier 1)
 
