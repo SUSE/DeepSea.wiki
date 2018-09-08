@@ -4,23 +4,12 @@ We organize the tests in 'tiers'.
 
 ## Tier 1)
 
-Spins a cluster and runs the existing functional tests on it.
+Spins up a single-node cluster with `mds` and `rgw` roles, checks for its health/sanity (*), and runs the existing functional tests (**) on it. 
 
-## Tier 2)
+(*) All tests are based on a health-ok test that just spins up a cluster and checks for it's health/sanity. This includes checking that "ceph -s" shows HEALTH_OK. In addition, for clusters with mds role it includes mounting cephfs and touching a file. Clusters with roles, such as igw, mds, nfs-ganesha, rgw, etc., are subjected to similar, minimal "sanity" tests of the respective components.
 
-Runs tests for all major components:
+(**) The functional tests run the `ceph.functests.1node` orchestration on the test cluster. That includes tests for the following DeepSea operations:
 
-* mds
-* igw
-* nfs-ganesha
-* openattic
-* rgw
-
-All tests are based on a health-ok test that just spins up a cluster and checks for it's health/sanity. This includes checking that "ceph -s" shows HEALTH_OK. In addition, for clusters with mds role it includes mounting cephfs and touching a file. Clusters with igw, nfs-ganesha, and rgw roles are subjected to similar, minimal "sanity" tests of the respective components.
-
-In addition to testing base components we also have tests for operations:
-
-* stage.5 (Removal of a node )
 * restart (mds, rgw, mon, mgr)
 * keyring creation
 * quiescent
@@ -30,7 +19,19 @@ In addition to testing base components we also have tests for operations:
 * replace
 * openstack
 
-The idea is for Tier 1 to hold only those tests that are known to reliably produce meaningful results within a relatively short time.
+## Tier 2)
+
+Runs tests for all major components:
+
+* mds
+* igw (SES5-only)
+* nfs-ganesha
+* openattic (SES5-only)
+* rbd
+* rgw
+* stage.5 (Removal of a node )
+
+The idea is for Tier 2 to hold only those tests that are known to reliably produce meaningful results within a relatively short time.
 
 ## Tier 3)
 
