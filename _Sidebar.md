@@ -36,6 +36,6 @@
  * [deepsea-stage-run.1](https://cdn.rawgit.com/wiki/SUSE/DeepSea/man/deepsea-stage-run.1.html)
  * [deepsea-stages.7](https://cdn.rawgit.com/wiki/SUSE/DeepSea/man/deepsea-stages.7.html)
 6. Backporting
- * [How to](#backporting)
+ * [How to](https://github.com/SUSE/DeepSea/wiki/Backporting)
 7. Testing
- * [How to](#integration-testing)
+ * [How to](https://github.com/SUSE/DeepSea/wiki/Testing)
