@@ -1,4 +1,12 @@
-# Tiers
+# GitHub Pull Requests (short)
+
+First, do `@susebot run teuthology` (triggers a single "generalist" integration test job).
+
+If that passes, do `@susebot run teuthology suse/tier2` (triggers a suite of integration tests)
+
+To run both of these at once, use `@susebot run teuthology suse`.
+
+# How the Integration Tests Are Organized
 
 We organize the tests in 'tiers'.
 
