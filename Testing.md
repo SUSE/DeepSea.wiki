@@ -53,7 +53,7 @@ Another of a Tier 3 test is the migration functional tests. The objective for th
 Due to issues with the VMs we are testing on ( 2018-08-27 ) we expect unpredictable failures in some of the tests.
 
 
-# How to trigger
+# Triggering Tests in GitHub Pull Requests (long)
 
 If you want to run tests against your GitHub pull request ("PR"), you can leverage Jenkins+Teuthology for this.
 
