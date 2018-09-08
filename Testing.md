@@ -34,36 +34,43 @@ The idea is for Tier 1 to hold only those tests that are known to reliably produ
 
 ## Tier 3)
 
-Tier two holds a set of tests that provide more in-depth coverage, but are not suitable for inclusion in the Tier 1 CI because they either take too long to run or are prone to failure (for various reasons).
+Tier 3 holds a set of tests that provide more in-depth coverage, but are not suitable for inclusion in the CI because they either take too long to run or are prone to failure (for various reasons).
 
 A prime candidate for this tier are the profile-deployment tests. These tests are designed to test _all_ possible manifestations of OSD configurations (bluestore, filestore, dedicated wal, dedicated db, etc.). A list of those can be found [here](https://github.com/SUSE/DeepSea/tree/master/qa/osd-config/ovh).
 
-Another example for a tier two test is the migration functional tests. The objective for those tests is to test Deepsea's migration feature in all possible combinations. (Filestore to Bluestore, Bluestore to Filestore, etc.)
+Another of a Tier 3 test is the migration functional tests. The objective for those tests is to test Deepsea's migration feature in all possible combinations. (Filestore to Bluestore, Bluestore to Filestore, etc.)
 Due to issues with the VMs we are testing on ( 2018-08-27 ) we expect unpredictable failures in some of the tests.
 
 
 # How to trigger
 
-If you want to run tests against your pullrequest you can leverage Jenkins+Teuthology for this.
+If you want to run tests against your GitHub pull request ("PR"), you can leverage Jenkins+Teuthology for this.
 
-You can leave a comment on the pullrequest to trigger the tests. `@susebot` listens to specific commands such as.
+You can leave a comment in the PR to trigger the tests. `@susebot` listens to specific commands such as:
 
 `@susebot run teuthology`
 
-This would run all tier1 tests on the pullrequest. You can however also be more fine-grained if you only want to run specific tests. For example you can write:
+This would run the Tier 1 test on the PR - this is sufficient in many cases, and should be the first integration test you run in any case.
 
-`@susebot run teuthology suse/tier1/functional`
+The following commands (which are identical) trigger the Tier 2 tests:
 
-To only run the functional tests
+`@susebot run teuthology suse/tier2`
+`@susebot run teuthology deepsea/tier2`
 
-`@susebot run teuthology suse/tier1/health-ok`
+(`suse/tier2` is just a symlink to `deepsea/tier2`)
 
-Triggers only a basic health-ok test
+You can be more fine-grained if you only want to run specific Tier 2 tests. For example you can write:
 
-`@susebot run teuthology suse/tier1/rgw`
+`@susebot run teuthology deepsea/tier2/health-ok`
+
+Triggers only the health-ok tests.
+
+`@susebot run teuthology deepsea/tier2/rgw`
 
 Triggers an rgw test suite.
 
-`@susebot run teuthology suse/tier2/all-osd-configs`
+You can also trigger Tier 3 tests:
 
-Runs Tier2's all-osd-config tests.
+`@susebot run teuthology deepsea/tier3/all-osd-configs`
+
+Runs Tier 3 all-osd-config tests.
