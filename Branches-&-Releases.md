@@ -52,6 +52,20 @@ After the fix landed in `SES5` you can cherry-pick onto the `SES5-package` branc
 `git cherry-pick -s -x $sha (-S when you want to gpg-sign it)`
 
 
+You now have to move the tag one commit forward.
+
+`git tag -d v.x.x.x`
+
+`git tag -s -a v.x.x.x -m 'Release x.x.x'`
+
+This creates a tag **locally**. If you want to push it to the repository, you can do that by:
+
+`git push v.x.x.x`
+
+if that tag already exists you have to force push it
+
+`git push +v.x.x.x`
+
 
 
 
