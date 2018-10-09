@@ -40,4 +40,4 @@
 7. Testing
  * [How to](https://github.com/SUSE/DeepSea/wiki/Testing)
 8. Branches & Releases
- * [How to](https://github.com/SUSE/DeepSea/wiki/Branches&Releases)
+ * [How to](https://github.com/SUSE/DeepSea/wiki/Branches-&-Releases)
