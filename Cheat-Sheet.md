@@ -1,3 +1,8 @@
+## References
+[Salt documentation](https://docs.saltstack.com/en/latest/contents.html)
+
+[Salt documentation on targeting minions](https://docs.saltstack.com/en/latest/topics/targeting/)
+
 ## Save Operations                                                         
 
 `salt-key -L` - Display information about your salt cluster: minions in the salt cluster, minions not yet accepted into the salt cluster.
