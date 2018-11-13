@@ -12,7 +12,11 @@ Read the rest of this wiki page for more details on this topic.
 
 The tests discussed here are integration tests. Each test runs in its own set of VMs and deploys a Ceph cluster by running DeepSea stages.
 
-The tests are organized into 'tiers'.
+The tests are organized into 'tiers', which are numbered in increasing order to express how much the tests inside stress the underlying testing infrastructure.
+
+## Tier 0)
+
+Tier 0 contains the most basic test one can imagine (see the definition of "smoke test") for DeepSea, demonstrating its capability to deploy a minimal Ceph cluster.
 
 ## Tier 1)
 
@@ -33,27 +37,32 @@ Spins up a single-node cluster with `mds` and `rgw` roles, checks for its health
 
 ## Tier 2)
 
-Runs tests for all major components:
+Runs deployment tests, with minimal validation, for all major components:
 
 * mds
 * igw (SES5-only)
 * nfs-ganesha
 * openattic (SES5-only)
-* rbd
 * rgw
-* stage.5 (Removal of a node )
 
-The idea is for Tier 2 to hold only those tests that are known to reliably produce meaningful results within a relatively short time.
+The idea is for Tier 2 to hold only those tests that are known to reliably produce meaningful results within a relatively short time. Thus, the tests typically run on single-node clusters, with a separate client node where necessary.
 
 ## Tier 3)
 
-Tier 3 holds a set of tests that provide more in-depth coverage, but are not suitable for inclusion in the CI because they either take too long to run or are prone to failure (for various reasons).
+Currently: 
+* rbd
+* stage.5 (Removal of a node )
+
+Tier 3 holds a set of tests that provide more in-depth coverage of various components and features, either of Ceph or of DeepSea itself.
+
+## Tier 4)
+
+Tier 4 currently holds tests that are unreliable, use up lots of testing infrastructure resources, or are experimental or otherwise under development.
 
 A prime candidate for this tier are the profile-deployment tests. These tests are designed to test _all_ possible manifestations of OSD configurations (bluestore, filestore, dedicated wal, dedicated db, etc.). A list of those can be found [here](https://github.com/SUSE/DeepSea/tree/master/qa/osd-config/ovh).
 
-Another of a Tier 3 test is the migration functional tests. The objective for those tests is to test Deepsea's migration feature in all possible combinations. (Filestore to Bluestore, Bluestore to Filestore, etc.)
+Another Tier 4 test is the migration functional tests. The objective for those tests is to test Deepsea's migration feature in all possible combinations. (Filestore to Bluestore, Bluestore to Filestore, etc.)
 Due to issues with the VMs we are testing on ( 2018-08-27 ) we expect unpredictable failures in some of the tests.
-
 
 # Triggering Tests in GitHub Pull Requests (long)
 
