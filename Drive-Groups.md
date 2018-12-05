@@ -11,7 +11,8 @@
   - encrypted: True
   - wal_slots: 5
   - db_slots: 1 # if deploying on 3 devices how many wal volumes per db device
-  # and other c-v flags
+  # and other c-v flags like wal_underprovision_ratio, though this is still being discussed
+  # also some keys are only available when others are present ({wal,db}_devices for bluestore, journal_devices for filestore)
 ```
 
 This new structure is proposed to server as a declarative way to specify OSD deployments. On a per host basis OSD deployments are defined by the list of devices and their intended use (data, wal, db or journal) and a list of flags for the deployment tools (ceph-volume in this case).
