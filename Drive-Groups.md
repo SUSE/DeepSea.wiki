@@ -1,4 +1,24 @@
-# Example Drive Group Files
+## Drive Group specification
+``` yaml
+  host_target: *
+  - data_devices:                                                              
+    - ID_MODEL: foo                                                            
+      size: 40G
+      rotates: 0
+  - wal_devices:
+    - rotates: 1
+  - objectstore: bluestore
+  - encrypted: True
+  - wal_slots: 5
+  # and other c-v flags
+```
+
+This new structure is proposed to server as a declarative way to specify OSD deployments. On a per host basis OSD deployments are defined by the list of devices and their intended use (data, wal, db or journal) and a list of flags for the deployment tools (ceph-volume in this case).
+The Drive Group specification (dg) is intended to be created manually by a user and specifies a group of OSDs that are interrelated. 
+To avoid explicitly listing devices, we'll rely on a list of filter items. These correspond to what `ceph-volume inventory` reports (probably all fields). In the simplest case this could be the rotational flag (all solid-state drives are to be wal_devices, all rotating one data devices) or something more involved like model strings, sizes or others.
+DeepSea will provide code that translates these drive groups into actual device lists for inspection by the user.
+
+## Example Drive Group Files
 
 
 2 Nodes with the same setup:
@@ -20,7 +40,7 @@ drive_group:
   target: '*'
   data_devices:
     model: SSD-123-foo
-  shared_devices:
+  wal_devices:
     model: MC-55-44-XZ
 ```
 
@@ -33,7 +53,7 @@ drive_group:
   target: '*'
   data_devices:
     rotates: 1
-  shared_devices:
+  wal_devices:
     rotates: 0
 ```
 
@@ -46,7 +66,7 @@ drive_group:
   target: '*'
   data_devices:
     size: >2TB
-  shared_devices:
+  wal_devices:
     size: <2TB
 ```
 
@@ -57,9 +77,9 @@ drive_group:
   target: '*'
   data_devices:
     size: >2TB
-  shared_devices:
+  wal_devices:
     size: <2TB
-  encryption: True
+  encrypted: True
 ```
 
 
@@ -91,12 +111,12 @@ drive_group:
   target: '*'
   data_devices:
     rotates: 0
-  shared_devices:
+  wal_devices:
     model: MC-55-44-XZ
-  ratio: 5 # <- how was this called again in ceph-volume speech?
+  wal_slots: 5 # How many OSDs per WAL device
 ```
 
-Settings `ratio: 5` will ensure that only two SSDs will be used ( 10 left )
+Settings `wal_slots: 5` will ensure that only two SSDs will be used ( 10 left )
 
 followed by
 
@@ -105,10 +125,10 @@ drive_group:
   target: '*'
   data_devices:
     model: MC-55-44-XZ
-  shared_devices:
+  wal_devices:
     vendor: samsung
     size: 256GB
-  ratio: 5 # <- how was this called again in ceph-volume speech?
+  wal_slots: 5 # How many OSDs per WAL device
 ```
 
 
@@ -145,7 +165,7 @@ drive_group:
   target: 'node[1-5]'
   data_devices:
     rotates: 1
-  shared_devices:
+  wal_devices:
     rotates: 0
 ```
 
@@ -156,7 +176,6 @@ drive_group:
   target: 'node[6-10]'
   data_devices:
     model: MC-55-44-XZ
-  shared_devices:
+  wal_devices:
     model: SSD-123-foo
 ```
-
