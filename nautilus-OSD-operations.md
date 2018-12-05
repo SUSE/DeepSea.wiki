@@ -52,7 +52,7 @@ Previously we stored the information in /etc/ceph/destroyedOSDs.yml.
 Now we try to gather the `osd_id` from ceph itself by querying OSDs that were 'mark-destoryed' 
 previously.
 
-Regarding the wal/db detection; Since ceph-volume can also use partitions to create a VG on it, to subsequently use it as  a wal/db, we can leverage this ability to re-use those partitions. ( If we have to specifically provide these partitions via the CLI, where do we get them from? Do we consult ceph-volume inventory?.. I pretty much forgot the solution we had here)..
+Regarding the wal/db detection; Since ceph-volume can also use partitions to create a VG on it, to subsequently use it as  a wal/db, we can leverage this ability to re-use those partitions. (we may get them through ceph-volume inventory)
 
 
 
