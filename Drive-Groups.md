@@ -107,6 +107,7 @@ This was a rather simple setup. Following this approach you can also describe mo
 Here we have two distinct setups;
 
 20 HDDs should share 2 SSDs;
+
 10 SSDs should share 2 NVMes;
 
 This can be described with two layouts.
@@ -242,9 +243,13 @@ Neither Ceph, Deepsea or ceph-volume prevents you from making questionable decis
 Here we are trying to define:
 
 20 HDDs backed by 1 NVME
+
 2 HDDs backed by 1 SSD(wal) and 1 NVME(db)
+
 8 SSDs backed by 1 NVME
+
 2 SSDs standalone (encrypted)
+
 1 HDD is spare and should not be deployed
 
 
