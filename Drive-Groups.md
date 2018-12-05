@@ -2,16 +2,16 @@
 ``` yaml
 drive_group:
   host_target: *
-  - data_devices:                                                              
-    - ID_MODEL: foo                                                            
-      size: 40G
-      rotates: 0
-  - wal_devices:
-    - rotates: 1
-  - objectstore: bluestore
-  - encrypted: True
-  - wal_slots: 5
-  - db_slots: 1 # if deploying on 3 devices how many wal volumes per db device
+  data_devices:                                                              
+    ID_MODEL: foo                                                            
+    size: 40G
+    rotates: 0
+  wal_devices:
+    rotates: 1
+  objectstore: bluestore
+  encrypted: True
+  wal_slots: 5
+  db_slots: 1 # if deploying on 3 devices how many wal volumes per db device
   # and other c-v flags like wal_underprovision_ratio, though this is still being discussed
   # also some keys are only available when others are present ({wal,db}_devices for bluestore, journal_devices for filestore)
 ```
@@ -37,6 +37,7 @@ DeepSea will provide code that translates these drive groups into actual device 
 
 This is a common setup and can be described quite easily:
 
+### The simple case
 
 ``` yaml
 drive_group:
@@ -88,6 +89,7 @@ drive_group:
 
 This was a rather simple setup. Following this approach you can also describe more sophisticated setups.
 
+### The advanced case
 
 * 20 HDDs
   * Vendor: Intel
@@ -134,6 +136,7 @@ drive_group:
   wal_slots: 5 # How many OSDs per WAL device
 ```
 
+### The advanced case (with non-uniform nodes)
 
 The examples above assumed that all nodes have the same drives. That's however not always the case.
 Example:
@@ -182,3 +185,107 @@ drive_group:
   wal_devices:
     model: SSD-123-foo
 ```
+
+
+### The expert case
+
+All previous cases co-colacated the DBs with the WALs. It's however possible to deploy the DB on a dedicated device as well(if it makes sense).
+
+
+* 20 HDDs
+  * Vendor: Intel
+  * Model: SSD-123-foo
+  * Size: 4TB
+* 2 SSDs
+  * Vendor: Micron
+  * Model: MC-55-44-ZX
+  * Size: 512GB
+* 2 NVMEs
+  * Vendor: Samsung
+  * Model: NVME-QQQQ-987
+  * Size: 256GB
+
+
+``` yaml
+drive_group:
+  target: '*'
+  data_devices:
+    model: MC-55-44-XZ
+  wal_devices:
+    model: SSD-123-foo
+  db_devices:
+    model: NVME-QQQQ-987
+  wal_slots: 10
+  db_slots: 10
+```
+
+
+### The very unlikely(but possible) case
+
+
+Neither Ceph, Deepsea or ceph-volume prevents you from making questionable decisions.
+
+
+* 23 HDDs
+  * Vendor: Intel
+  * Model: SSD-123-foo
+  * Size: 4TB
+* 10 SSDs
+  * Vendor: Micron
+  * Model: MC-55-44-ZX
+  * Size: 512GB
+* 1 NVMEs
+  * Vendor: Samsung
+  * Model: NVME-QQQQ-987
+  * Size: 256GB
+
+Here we are trying to define:
+
+20 HDDs backed by 1 NVME
+2 HDDs backed by 1 SSD(wal) and 1 NVME(db)
+8 SSDs backed by 1 NVME
+2 SSDs standalone (encrypted)
+1 HDD is spare and should not be deployed
+
+
+``` yaml
+drive_group_hdd_nvme:
+  target: '*'
+  data_devices:
+    rotational: 0
+  wal_devices:
+    model: NVME-QQQQ-987
+  wal_slots: 20
+```
+
+``` yaml
+drive_group_hdd_ssd_nvme:
+  target: '*'
+  data_devices:
+    rotational: 0
+  wal_devices:
+    model: MC-55-44-XZ
+  db_devices:
+    model: NVME-QQQQ-987
+  wal_slots: 2
+  db_slots: 2
+```
+
+``` yaml
+drive_group_ssd_nvme:
+  target: '*'
+  data_devices:
+    model: SSD-123-foo
+  wal_devices:
+    model: NVME-QQQQ-987
+  wal_slots: 8
+```
+
+``` yaml
+drive_group_ssd_standalone_encrypted:
+  target: '*'
+  data_devices:
+    model: SSD-123-foo
+  encryption: True
+```
+
