@@ -61,3 +61,29 @@ Regarding the wal/db detection; Since ceph-volume can also use partitions to cre
 
 This is a great chance to move to the new proposal-format. Nothing will change here.
 
+# Migrating from old-style to new-style layout format
+
+
+The old format is very prescriptive while the new format tries to be descriptive..
+
+## Reasoning behind the change
+
+This chapter will explain the reasons behind the change.
+
+### ceph-volume
+
+Pre-nautilus ceph used `ceph-disk` as default disk handling tool which used was a python script that accepted bare-disks and pre-paritioned disks as parameters to create OSDs from. Day-2/Management operations like replacing disks required us to keep track of things like 'which OSD is deployed on which shared device(s) and on which partition?' 
+If an operation was performed manually(without DeepSea) we end up with stale data, which leads to issues.
+
+ceph-volume however uses logical volumes to deploy an OSD on. On of the reasons for this is flexibility and an easier way of managing the OSDs (lvm tags, metadata retrieval, resizing etc)
+
+It also implements a `batch` command that allows to pass multiple devices together with a ruleset. ceph-volume then internally arranges the disks to a thoughtful layout and deploys it. It also detects already deployed disks and skips them.
+
+ceph-volume now brings a `inventory` function that allows to detect OSD and non-OSD disks easily.
+
+Having all these features in place, we can now `describe` a layout in a more abstract way, which allows us to avoid
+defining each device with all it's properties. As a result we don't have to face the described problems any longer.
+
+
+### keeping data in sync (links)
+
