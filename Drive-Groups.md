@@ -296,3 +296,8 @@ drive_group_ssd_standalone_encrypted:
 
 One HDD will remain as the file is being parsed from top to bottom (it should be.. not implemented!) and the wal_slots(former ratios) are strictly defined. 
 
+
+
+** Note
+
+it won't be possible to have only 1 standalone SSD. Maybe there should be a 'limit' flag.. on the other hand, there's no reason to leave a disk out..
