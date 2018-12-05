@@ -294,3 +294,5 @@ drive_group_ssd_standalone_encrypted:
   encryption: True
 ```
 
+One HDD will remain as the file is being parsed from top to bottom (it should be.. not implemented!) and the wal_slots(former ratios) are strictly defined. 
+
