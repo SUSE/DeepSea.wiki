@@ -85,5 +85,8 @@ Having all these features in place, we can now `describe` a layout in a more abs
 defining each device with all it's properties. As a result we don't have to face the described problems any longer.
 
 
-### keeping data in sync (links)
+### Management
+
+We felt that having a file-based layout is nice to get a good visual representation of the layout. Time and experience have proven that it adds more complications than profits. There is an issue we carry with us for a quite long time which should be noted explicitly [here](https://github.com/SUSE/DeepSea/issues/1215).
+
 
