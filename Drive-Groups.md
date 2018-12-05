@@ -1,5 +1,6 @@
 ## Drive Group specification
 ``` yaml
+drive_group:
   host_target: *
   - data_devices:                                                              
     - ID_MODEL: foo                                                            
