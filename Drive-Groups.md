@@ -10,6 +10,7 @@
   - objectstore: bluestore
   - encrypted: True
   - wal_slots: 5
+  - db_slots: 1 # if deploying on 3 devices how many wal volumes per db device
   # and other c-v flags
 ```
 
