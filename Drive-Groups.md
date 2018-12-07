@@ -8,6 +8,8 @@ drive_group:
     rotates: 0
   wal_devices:
     rotates: 1
+  db_devices: # bluestore can be deployed on 3 devices
+  osds_per_device: 1 # number of osd daemons per device. To fully utilize nvme devices multiple osds are required.
   objectstore: bluestore
   encrypted: True
   wal_slots: 5
