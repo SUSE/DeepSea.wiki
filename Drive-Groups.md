@@ -74,12 +74,12 @@ If you know that drives with more than 2TB will always be the slower data device
 drive_group:
   target: '*'
   data_devices:
-    size: >2TB
+    size: 2TB:
   wal_devices:
-    size: <2TB
+    size: :2TB
 ```
 
-Forcing encryption on your OSDs is as simple as appending 'encrypted: True' to the layout(? need to agree on a terminology, probably layout is bad).
+Forcing encryption on your OSDs is as simple as appending 'encrypted: True' to the layout(? need to agree on a terminology, probably layout is bad - specification or spec?).
 
 ``` yaml
 drive_group:
