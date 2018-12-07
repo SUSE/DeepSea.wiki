@@ -2,13 +2,9 @@
 ``` yaml
 drive_group:
   host_target: *
-  data_devices:                                                              
-    ID_MODEL: foo                                                            
-    size: 40G
-    rotates: 0
-  wal_devices:
-    rotates: 1
-  db_devices: # bluestore can be deployed on 3 devices
+  data_devices: {device_spec}
+  wal_devices: {device_spec}
+  db_devices: {device_spec} # bluestore can be deployed on 3 devices
   osds_per_device: 1 # number of osd daemons per device. To fully utilize nvme devices multiple osds are required.
   objectstore: bluestore
   encrypted: True
@@ -17,6 +13,13 @@ drive_group:
   # and other c-v flags like wal_underprovision_ratio, though this is still being discussed
   # also some keys are only available when others are present ({wal,db}_devices for bluestore, journal_devices for filestore)
 ```
+with `{device_spec}` being 
+``` yaml
+ID_MODEL: foo # substring match on the ID_MODEL property                                                           
+size: 10G:40G # Size specification of format LOW:HIGH. Can also take the the form :HIGH or LOW:
+rotates: 0 # is the drive rotating or not
+count: 10 # if this is present limit the number of drives to this number. 
+``` 
 
 This new structure is proposed to serve as a declarative way to specify OSD deployments. On a per host basis OSD deployments are defined by the list of devices and their intended use (data, wal, db or journal) and a list of flags for the deployment tools (ceph-volume in this case).
 The Drive Group specification (dg) is intended to be created manually by a user and specifies a group of OSDs that are interrelated (hybrid OSDs that are deployed on solid state and spinners) or share the same deployment options (identical, i.e. same objectstore, same encryption option, ... standalone OSDs)
