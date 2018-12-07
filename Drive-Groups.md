@@ -18,9 +18,9 @@ drive_group:
   # also some keys are only available when others are present ({wal,db}_devices for bluestore, journal_devices for filestore)
 ```
 
-This new structure is proposed to server as a declarative way to specify OSD deployments. On a per host basis OSD deployments are defined by the list of devices and their intended use (data, wal, db or journal) and a list of flags for the deployment tools (ceph-volume in this case).
-The Drive Group specification (dg) is intended to be created manually by a user and specifies a group of OSDs that are interrelated. 
-To avoid explicitly listing devices, we'll rely on a list of filter items. These correspond to what `ceph-volume inventory` reports (probably all fields). In the simplest case this could be the rotational flag (all solid-state drives are to be wal_devices, all rotating one data devices) or something more involved like model strings, sizes or others.
+This new structure is proposed to serve as a declarative way to specify OSD deployments. On a per host basis OSD deployments are defined by the list of devices and their intended use (data, wal, db or journal) and a list of flags for the deployment tools (ceph-volume in this case).
+The Drive Group specification (dg) is intended to be created manually by a user and specifies a group of OSDs that are interrelated (hybrid OSDs that are deployed on solid state and spinners) or share the same deployment options (identical, i.e. same objectstore, same encryption option, ... standalone OSDs)
+To avoid explicitly listing devices, we'll rely on a list of filter items. These correspond to a few selected fields of  `ceph-volume inventory` reports. In the simplest case this could be the rotational flag (all solid-state drives are to be wal_devices, all rotating one data devices) or something more involved like model strings, sizes or others.
 DeepSea will provide code that translates these drive groups into actual device lists for inspection by the user.
 
 ## Example Drive Group Files
