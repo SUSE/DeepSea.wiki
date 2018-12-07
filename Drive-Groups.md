@@ -16,7 +16,7 @@ drive_group:
 with `{device_spec}` being 
 ``` yaml
 ID_MODEL: foo # substring match on the ID_MODEL property                                                           
-size: 10G:40G # Size specification of format LOW:HIGH. Can also take the the form :HIGH or LOW:
+size: 10G:40G # Size specification of format LOW:HIGH. Can also take the the form :HIGH, LOW: or an exact value (as ceph-volume inventory reports)
 rotates: 0 # is the drive rotating or not
 count: 10 # if this is present limit the number of drives to this number. 
 ``` 
@@ -85,9 +85,9 @@ Forcing encryption on your OSDs is as simple as appending 'encrypted: True' to t
 drive_group:
   target: '*'
   data_devices:
-    size: >2TB
+    size: 2TB:
   wal_devices:
-    size: <2TB
+    size: :2TB
   encrypted: True
 ```
 
