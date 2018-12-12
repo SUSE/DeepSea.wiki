@@ -1,14 +1,14 @@
 ## Drive Group specification
 ``` yaml
 drive_group:
-  host_target: *
+  target: *
   data_devices: {device_spec}
-  wal_devices: {device_spec}
-  db_devices: {device_spec} # bluestore can be deployed on 3 devices
+  db_devices: {device_spec}
+  wal_devices: {device_spec} # bluestore can be deployed on 3 devices
   osds_per_device: 1 # number of osd daemons per device. To fully utilize nvme devices multiple osds are required.
   objectstore: bluestore
   encrypted: True
-  wal_slots: 5
+  db_slots: 1wal_slots: 5
   db_slots: 1 # if deploying on 3 devices how many wal volumes per db device
   # and other c-v flags like wal_underprovision_ratio, though this is still being discussed
   # also some keys are only available when others are present ({wal,db}_devices for bluestore, journal_devices for filestore)
