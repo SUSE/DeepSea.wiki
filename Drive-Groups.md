@@ -23,7 +23,7 @@ count: 10 # if this is present limit the number of drives to this number.
 
 This new structure is proposed to serve as a declarative way to specify OSD deployments. On a per host basis OSD deployments are defined by the list of devices and their intended use (data, wal, db or journal) and a list of flags for the deployment tools (ceph-volume in this case).
 The Drive Group specification (dg) is intended to be created manually by a user and specifies a group of OSDs that are interrelated (hybrid OSDs that are deployed on solid state and spinners) or share the same deployment options (identical, i.e. same objectstore, same encryption option, ... standalone OSDs)
-To avoid explicitly listing devices, we'll rely on a list of filter items. These correspond to a few selected fields of  `ceph-volume inventory` reports. In the simplest case this could be the rotational flag (all solid-state drives are to be wal_devices, all rotating one data devices) or something more involved like model strings, sizes or others.
+To avoid explicitly listing devices, we'll rely on a list of filter items. These correspond to a few selected fields of  `ceph-volume inventory` reports. In the simplest case this could be the rotational flag (all solid-state drives are to be db_devices, all rotating one data devices) or something more involved like model strings, sizes or others.
 DeepSea will provide code that translates these drive groups into actual device lists for inspection by the user.
 
 ## Example Drive Group Files
@@ -49,7 +49,7 @@ drive_group:
   target: '*'
   data_devices:
     model: SSD-123-foo
-  wal_devices:
+  db_devices:
     model: MC-55-44-XZ
 ```
 
@@ -62,7 +62,7 @@ drive_group:
   target: '*'
   data_devices:
     rotates: 1
-  wal_devices:
+  db_devices:
     rotates: 0
 ```
 
@@ -75,7 +75,7 @@ drive_group:
   target: '*'
   data_devices:
     size: 2TB:
-  wal_devices:
+  db_devices:
     size: :2TB
 ```
 
@@ -86,7 +86,7 @@ drive_group:
   target: '*'
   data_devices:
     size: 2TB:
-  wal_devices:
+  db_devices:
     size: :2TB
   encrypted: True
 ```
@@ -122,12 +122,12 @@ drive_group:
   target: '*'
   data_devices:
     rotates: 0
-  wal_devices:
+  db_devices:
     model: MC-55-44-XZ
-  wal_slots: 5 # How many OSDs per WAL device
+  db_slots: 5 # How many OSDs per DB device
 ```
 
-Settings `wal_slots: 5` will ensure that only two SSDs will be used ( 10 left )
+Settings `db_slots: 5` will ensure that only two SSDs will be used ( 10 left )
 
 followed by
 
@@ -136,10 +136,10 @@ drive_group:
   target: '*'
   data_devices:
     model: MC-55-44-XZ
-  wal_devices:
+  db_devices:
     vendor: samsung
     size: 256GB
-  wal_slots: 5 # How many OSDs per WAL device
+  db_slots: 5 # How many OSDs per DB device
 ```
 
 ### The advanced case (with non-uniform nodes)
@@ -177,7 +177,7 @@ drive_group:
   target: 'node[1-5]'
   data_devices:
     rotates: 1
-  wal_devices:
+  db_devices:
     rotates: 0
 ```
 
@@ -188,14 +188,14 @@ drive_group:
   target: 'node[6-10]'
   data_devices:
     model: MC-55-44-XZ
-  wal_devices:
+  db_devices:
     model: SSD-123-foo
 ```
 
 
 ### The expert case
 
-All previous cases co-colacated the DBs with the WALs. It's however possible to deploy the DB on a dedicated device as well(if it makes sense).
+All previous cases co-colacated the WALs with the DBs. It's however possible to deploy the WAL on a dedicated device as well(if it makes sense).
 
 
 * 20 HDDs
@@ -217,12 +217,12 @@ drive_group:
   target: '*'
   data_devices:
     model: MC-55-44-XZ
-  wal_devices:
-    model: SSD-123-foo
   db_devices:
+    model: SSD-123-foo
+  wal_devices:
     model: NVME-QQQQ-987
-  wal_slots: 10
   db_slots: 10
+  wal_slots: 10
 ```
 
 
@@ -249,7 +249,7 @@ Here we are trying to define:
 
 20 HDDs backed by 1 NVME
 
-2 HDDs backed by 1 SSD(wal) and 1 NVME(db)
+2 HDDs backed by 1 SSD(db) and 1 NVME(wal)
 
 8 SSDs backed by 1 NVME
 
@@ -263,9 +263,9 @@ drive_group_hdd_nvme:
   target: '*'
   data_devices:
     rotational: 0
-  wal_devices:
+  db_devices:
     model: NVME-QQQQ-987
-  wal_slots: 20
+  db_slots: 20
 ```
 
 ``` yaml
@@ -273,12 +273,12 @@ drive_group_hdd_ssd_nvme:
   target: '*'
   data_devices:
     rotational: 0
-  wal_devices:
-    model: MC-55-44-XZ
   db_devices:
+    model: MC-55-44-XZ
+  wal_devices:
     model: NVME-QQQQ-987
-  wal_slots: 2
   db_slots: 2
+  wal_slots: 2
 ```
 
 ``` yaml
@@ -286,9 +286,9 @@ drive_group_ssd_nvme:
   target: '*'
   data_devices:
     model: SSD-123-foo
-  wal_devices:
+  db_devices:
     model: NVME-QQQQ-987
-  wal_slots: 8
+  db_slots: 8
 ```
 
 ``` yaml
@@ -299,7 +299,7 @@ drive_group_ssd_standalone_encrypted:
   encryption: True
 ```
 
-One HDD will remain as the file is being parsed from top to bottom (it should be.. not implemented!) and the wal_slots(former ratios) are strictly defined. 
+One HDD will remain as the file is being parsed from top to bottom (it should be.. not implemented!) and the db_slots(former ratios) are strictly defined. 
 
 
 
