@@ -8,8 +8,8 @@ drive_group:
   osds_per_device: 1 # number of osd daemons per device. To fully utilize nvme devices multiple osds are required.
   objectstore: bluestore
   encrypted: True
-  db_slots: 1wal_slots: 5
-  db_slots: 1 # if deploying on 3 devices how many wal volumes per db device
+  db_slots: 5
+  wal_slots: 1 # if deploying on 3 devices how many wal volumes per db device
   # and other c-v flags like wal_underprovision_ratio, though this is still being discussed
   # also some keys are only available when others are present ({wal,db}_devices for bluestore, journal_devices for filestore)
 ```
