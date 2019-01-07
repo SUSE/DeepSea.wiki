@@ -2,7 +2,7 @@
 ``` yaml
 drive_group:
   target: *
-  data_devices: {device_spec}
+  data_devices: {device_spec} | all
   db_devices: {device_spec}
   wal_devices: {device_spec} # bluestore can be deployed on 3 devices
   osds_per_device: 1 # number of osd daemons per device. To fully utilize nvme devices multiple osds are required.
