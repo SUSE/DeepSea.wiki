@@ -21,6 +21,8 @@ rotates: 0 # is the drive rotating or not
 count: 10 # if this is present limit the number of drives to this number. 
 ``` 
 
+The `drive_spec` for `data_devices` may also simply be `all` instead of a yaml structure. This should offer a convenient method to deploy a node while using all available drives to deploy standalone OSDs.
+
 This new structure is proposed to serve as a declarative way to specify OSD deployments. On a per host basis OSD deployments are defined by the list of devices and their intended use (data, wal, db or journal) and a list of flags for the deployment tools (ceph-volume in this case).
 The Drive Group specification (dg) is intended to be created manually by a user and specifies a group of OSDs that are interrelated (hybrid OSDs that are deployed on solid state and spinners) or share the same deployment options (identical, i.e. same objectstore, same encryption option, ... standalone OSDs)
 To avoid explicitly listing devices, we'll rely on a list of filter items. These correspond to a few selected fields of  `ceph-volume inventory` reports. In the simplest case this could be the rotational flag (all solid-state drives are to be db_devices, all rotating one data devices) or something more involved like model strings, sizes or others.
