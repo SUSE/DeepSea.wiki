@@ -1,0 +1,19 @@
+## Pillar variables
+``` yaml
+monitoring:
+  scrape_interval:
+    ceph: 10
+    node: 10
+    prometheus: 10
+    grafana: 10
+  relabel_config:
+    ceph: ''
+    node: ''
+    prometheus: ''
+    grafana: ''
+  metric_relabel_config:
+    ceph: ''
+    node: ''
+    prometheus: ''
+    grafana: ''
+```
