@@ -1,6 +1,7 @@
 ## Pillar variables
 ``` yaml
 monitoring:
+  rule_files: []
   scrape_interval:
     ceph: 10
     node: 10
