@@ -1,22 +1,23 @@
 ## Pillar variables
+Default pillar available to all nodes. Either alter this in `/srv/pillar/ceph/stack/global.yml` to globally (all prometheus nodes) overwrite individual keys or alter `/srv/pillar/ceph/stack/<cluster_name>/minions/<host>` if specific minion configs should be altered.
+
 ``` yaml
 monitoring:
   prometheus:
-    '*':
-      rule_files: []
-      scrape_interval:
-        ceph: 10
-        node: 10
-        prometheus: 10
-        grafana: 10
-      relabel_config:
-        ceph: ''
-        node: ''
-        prometheus: ''
-        grafana: ''
-      metric_relabel_config:
-        ceph: ''
-        node: ''
-        prometheus: ''
-        grafana: ''
+    rule_files: []
+    scrape_interval:
+      ceph: 10
+      node: 10
+      prometheus: 10
+      grafana: 10
+    relabel_config:
+      ceph: ''
+      node: ''
+      prometheus: ''
+      grafana: ''
+    metric_relabel_config:
+      ceph: ''
+      node: ''
+      prometheus: ''
+      grafana: ''
 ```
