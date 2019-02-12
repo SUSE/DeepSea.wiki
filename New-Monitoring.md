@@ -1,3 +1,6 @@
+## New Roles
+DeepSea now knows the `prometheus` and `grafana` roles and deploys the monitoring stack accordingly. This allows for e.g. multiple prometheus instances for an HA setup.
+
 ## Pillar variables
 Default pillar available to all nodes. Either alter this in `/srv/pillar/ceph/stack/global.yml` to globally (all prometheus nodes) overwrite individual keys or alter `/srv/pillar/ceph/stack/<cluster_name>/minions/<host>` if specific minion configs should be altered.
 
