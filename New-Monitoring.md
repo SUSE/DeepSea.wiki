@@ -1,5 +1,6 @@
 ## New Roles
 DeepSea now knows the `prometheus` and `grafana` roles and deploys the monitoring stack accordingly. This allows for e.g. multiple prometheus instances for an HA setup.
+
 There is also code to remove Prometheus and Grafana from nodes that do not have the respective roles. If you have a Prometheus/Grafana installation that is managed outside of DeepSea on DeepSea minions, make sure to add `rescind-prometheus` (or `-grafana`) to your pillar, otherwise DeepSea will remove your installation.
 
 ## Pillar variables
