@@ -30,12 +30,12 @@ vendor: disk_vendor_name
 ### Size Matching:
 ``` yaml
 
-Please note the quotes around the values when using delimiter notation. Yaml would interpret the ':' as a new hash. 
+# Please note the quotes around the values when using delimiter notation. Yaml would interpret the ':' as a new hash. 
 
 Low:High
 size: '10G:40G' 
 
-Size specification of format LOW:HIGH. Can also take the the form :HIGH, LOW: or an exact value (as ceph-volume inventory reports)
+# Size specification of format LOW:HIGH. Can also take the the form :HIGH, LOW: or an exact value (as ceph-volume inventory reports)
 
 Exact
 size: '10G'
