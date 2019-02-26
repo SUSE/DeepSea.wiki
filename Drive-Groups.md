@@ -70,6 +70,7 @@ The `drive_spec` for `data_devices` may also simply be `all` instead of a yaml s
 ### All Matcher:
 ``` yaml
 
+# This is exclusive for the data_devices section.
 all: true
 
 ``` 
