@@ -32,22 +32,22 @@ vendor: disk_vendor_name
 
 # Please note the quotes around the values when using delimiter notation. Yaml would interpret the ':' as a new hash. 
 
-Low:High
+# Low:High
 size: '10G:40G' 
 
 # Size specification of format LOW:HIGH. Can also take the the form :HIGH, LOW: or an exact value (as ceph-volume inventory reports)
 
-Exact
+# Exact
 size: '10G'
 
-Low:
+# Low:
 size: ':10G'
 
-High
+# High
 size: '50G:'
 
 
-Sizes don't have to be exclusively in Gigabyte(G). Supported units are Megabyte(M), Gigabyte(G) and Terrabyte(T). Also appending the (B) for byte is supported. MB, GB, TB
+# Sizes don't have to be exclusively in Gigabyte(G). Supported units are Megabyte(M), Gigabyte(G) and Terrabyte(T). Also appending the (B) for byte is supported. MB, GB, TB
 
 ```
 ### Equality Matcher:
