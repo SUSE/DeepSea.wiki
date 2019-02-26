@@ -223,7 +223,7 @@ You can use the 'target' key in the layout to _target_ certain nodes. Salt targe
 
 
 ``` yaml
-drive_group_default:
+drive_group_node_one_to_five:
   target: 'node[1-5]'
   data_devices:
     rotates: 1
@@ -234,7 +234,7 @@ drive_group_default:
 followed by:
 
 ``` yaml
-drive_group_default:
+drive_group_the_rest:
   target: 'node[6-10]'
   data_devices:
     model: MC-55-44-XZ
