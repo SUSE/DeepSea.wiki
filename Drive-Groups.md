@@ -1,27 +1,75 @@
 ## Drive Group specification
 ``` yaml
-drive_group:
+drive_group_default:
   target: *
-  data_devices: {device_spec} | all
-  db_devices: {device_spec}
-  wal_devices: {device_spec} # bluestore can be deployed on 3 devices
+  data_devices:
+    device_spec: arg 
+  db_devices:
+    device_spec: arg
+  wal_devices:
+    device_spec: arg
   osds_per_device: 1 # number of osd daemons per device. To fully utilize nvme devices multiple osds are required.
-  objectstore: bluestore
-  encrypted: True
-  db_slots: 5
-  wal_slots: 1 # if deploying on 3 devices how many wal volumes per db device
+  objectstore: bluestore # not implemented (defaulting to bluestore, filestore is deprecated with nautilus )
+  encrypted: True # not implemented
+  db_slots: 5  # not implemented
+  wal_slots: 1 # if deploying on 3 devices how many wal volumes per db device # not implemented
   # and other c-v flags like wal_underprovision_ratio, though this is still being discussed
-  # also some keys are only available when others are present ({wal,db}_devices for bluestore, journal_devices for filestore)
+  # also some keys are only available when others are present ({wal,db}_devices for bluestore, journal_devices for filestore) # not implemented
 ```
-with `{device_spec}` being 
+with `{device_spec}` being Either
+
+### Substring Matching:
 ``` yaml
-ID_MODEL: foo # substring match on the ID_MODEL property                                                           
-size: 10G:40G # Size specification of format LOW:HIGH. Can also take the the form :HIGH, LOW: or an exact value (as ceph-volume inventory reports)
-rotates: 0 # is the drive rotating or not
-count: 10 # if this is present limit the number of drives to this number. 
+
+# substring match on the ID_MODEL property of the drive
+model: disk_model_name
+
+# substring match on the MODEL property of the drive
+vendor: disk_vendor_name
+```
+### Size Matching:
+``` yaml
+
+Please note the quotes around the values when using delimiter notation. Yaml would interpret the ':' as a new hash. 
+
+Low:High
+size: '10G:40G' 
+
+Size specification of format LOW:HIGH. Can also take the the form :HIGH, LOW: or an exact value (as ceph-volume inventory reports)
+
+Exact
+size: '10G'
+
+Low:
+size: ':10G'
+
+High
+size: '50G:'
+
+
+Sizes don't have to be exclusively in Gigabyte(G). Supported units are Megabyte(M), Gigabyte(G) and Terrabyte(T). Also appending the (B) for byte is supported. MB, GB, TB
+
+```
+### Equality Matcher:
+``` yaml
+
+# is the drive rotating or not (SSDs and NVMEs don't rotate)
+rotates: 0
+
+# if this is present limit the number of drives to this number. 
+limit: 10
+
 ``` 
 
 The `drive_spec` for `data_devices` may also simply be `all` instead of a yaml structure. This should offer a convenient method to deploy a node while using all available drives to deploy standalone OSDs.
+
+
+### All Matcher:
+``` yaml
+
+all: true
+
+``` 
 
 This new structure is proposed to serve as a declarative way to specify OSD deployments. On a per host basis OSD deployments are defined by the list of devices and their intended use (data, wal, db or journal) and a list of flags for the deployment tools (ceph-volume in this case).
 The Drive Group specification (dg) is intended to be created manually by a user and specifies a group of OSDs that are interrelated (hybrid OSDs that are deployed on solid state and spinners) or share the same deployment options (identical, i.e. same objectstore, same encryption option, ... standalone OSDs)
@@ -47,7 +95,7 @@ This is a common setup and can be described quite easily:
 ### The simple case
 
 ``` yaml
-drive_group:
+drive_group_default:
   target: '*'
   data_devices:
     model: SSD-123-foo
@@ -60,7 +108,7 @@ This is a simple and valid, but maybe not future-safe configuration. The user ma
 We can improve it by reducing the filters on core properties of the drives:
 
 ``` yaml
-drive_group:
+drive_group_default:
   target: '*'
   data_devices:
     rotates: 1
@@ -73,23 +121,23 @@ Now, we enforce all rotating devices to be declared as 'data devices' and all no
 If you know that drives with more than 2TB will always be the slower data devices, you can also filter by size: 
 
 ``` yaml
-drive_group:
+drive_group_default:
   target: '*'
   data_devices:
-    size: 2TB:
+    size: '2TB:'
   db_devices:
-    size: :2TB
+    size: ':2TB'
 ```
 
 Forcing encryption on your OSDs is as simple as appending 'encrypted: True' to the layout(? need to agree on a terminology, probably layout is bad - specification or spec?).
 
 ``` yaml
-drive_group:
+drive_group_default:
   target: '*'
   data_devices:
-    size: 2TB:
+    size: '2TB:'
   db_devices:
-    size: :2TB
+    size: ':2TB'
   encrypted: True
 ```
 
@@ -134,7 +182,7 @@ Settings `db_slots: 5` will ensure that only two SSDs will be used ( 10 left )
 followed by
 
 ``` yaml
-drive_group:
+drive_group_default:
   target: '*'
   data_devices:
     model: MC-55-44-XZ
@@ -175,7 +223,7 @@ You can use the 'target' key in the layout to _target_ certain nodes. Salt targe
 
 
 ``` yaml
-drive_group:
+drive_group_default:
   target: 'node[1-5]'
   data_devices:
     rotates: 1
@@ -186,7 +234,7 @@ drive_group:
 followed by:
 
 ``` yaml
-drive_group:
+drive_group_default:
   target: 'node[6-10]'
   data_devices:
     model: MC-55-44-XZ
@@ -215,7 +263,7 @@ All previous cases co-colacated the WALs with the DBs. It's however possible to 
 
 
 ``` yaml
-drive_group:
+drive_group_default:
   target: '*'
   data_devices:
     model: MC-55-44-XZ
@@ -301,10 +349,7 @@ drive_group_ssd_standalone_encrypted:
   encryption: True
 ```
 
-One HDD will remain as the file is being parsed from top to bottom (it should be.. not implemented!) and the db_slots(former ratios) are strictly defined. 
+One HDD will remain as the file is being parsed from top to bottom and the db_slots(former ratios) are strictly defined.
 
 
 
-** Note
-
-it won't be possible to have only 1 standalone SSD. Maybe there should be a 'limit' flag.. on the other hand, there's no reason to leave a disk out..
