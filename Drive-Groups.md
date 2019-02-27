@@ -11,15 +11,42 @@ There is a single file (`/srv/salt/ceph/configuration/files/drive_groups.yml`) w
 information.
 
 ### Preface
-In order to create a OSD layout, you'll have to edit one file. As opposed to the previous approach where we generated several yaml files based on parameters given to the `proposal` runner, we now compute the layout on the fly. This gives us more flexibility and avoids the need of having to refresh the pillar after each layout change.
+In order to create a OSD layout, you'll have to edit one file only. As opposed to the previous approach where we generated several yaml files based on parameters given to the `proposal` runner, we now compute the layout on the fly. This gives us more flexibility and avoids the need of having to refresh the pillar after each layout change. There are more advantages (link to the nautilus osd-deployment wikis)
 
 ### Workflow
 
 The mentioned file is located in `/srv/salt/ceph/configuration/files/drive_groups.yml` and acts as a single source of information.
 
-1) Open the file mentioned above
-2) Fill with a Drive Group spec according to your needs (See (Link to Examples) Examples)
-3) Check 
+1. Open the file mentioned above
+2. Fill with a Drive Group spec according to your needs (See (Link to Examples) Examples)
+
+A very basic example would be:
+
+``` yaml
+# /srv/salt/ceph/configuration/files/drive_groups.yml
+default:   # <- this is the name of the drive_group
+  target: '*'  # <- the target - salt notation can be used 
+  data_devices: # <- the type of devices you are applying specs to
+    all: true # <- a specification, check below for a full list
+```
+That would just convert _all_ available drives to OSDs
+
+3. Verify the results
+
+There are new runners and modules which do the computation. The new user facing runner is called `disks`
+It exposes two main functions that can be used to verify your Drive Group.
+
+`salt-run disks.list`
+
+This returns you a structure of matching disks based on your Drive Group.
+
+If you're not satisfied with the output, just go back to step 2, edit the file and run `salt-run disks.list` again.
+
+Rinse-Repeat until you happy.
+
+4. Deploy 
+
+On the next stage.3 invocation those disks will be deployed accordingly.
 
 
 
