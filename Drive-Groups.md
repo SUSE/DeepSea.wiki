@@ -1,4 +1,29 @@
-## Drive Group specification
+# Drive Groups
+
+This is a new way of defining OSD layouts included in DeepSea versions >= v0.9.14.
+
+Older versions still follow the `proposal` runner approach.
+
+
+## Usage
+
+There is a single file (`/srv/salt/ceph/configuration/files/drive_groups.yml`) which acts as a single source of
+information.
+
+### Preface
+In order to create a OSD layout, you'll have to edit one file. As opposed to the previous approach where we generated several yaml files based on parameters given to the `proposal` runner, we now compute the layout on the fly. This gives us more flexibility and avoids the need of having to refresh the pillar after each layout change.
+
+### Workflow
+
+The mentioned file is located in `/srv/salt/ceph/configuration/files/drive_groups.yml` and acts as a single source of information.
+
+1) Open the file mentioned above
+2) Fill with a Drive Group spec according to your needs (See (Link to Examples) Examples)
+3) Check 
+
+
+
+### Specification
 ``` yaml
 drive_group_default:
   target: *
