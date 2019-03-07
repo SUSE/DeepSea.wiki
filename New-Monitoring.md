@@ -25,4 +25,6 @@ monitoring:
       node: ''
       prometheus: ''
       grafana: ''
+    target_partition:
+      node: '1/1'
 ```
