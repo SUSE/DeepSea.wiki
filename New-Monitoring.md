@@ -4,7 +4,7 @@ DeepSea now knows the `prometheus` and `grafana` roles and deploys the monitorin
 There is also code to remove Prometheus and Grafana from nodes that do not have the respective roles. If you have a Prometheus/Grafana installation that is managed outside of DeepSea on DeepSea minions, make sure to add `rescind-[prometheus|grafana]: default-nop` to your pillar, otherwise DeepSea will remove your installation.
 
 ## Pillar variables
-Default pillar available to all nodes. Either alter this in `/srv/pillar/ceph/stack/global.yml` to globally (all prometheus nodes) overwrite individual keys or alter `/srv/pillar/ceph/stack/<cluster_name>/minions/<host>` if specific minion configs should be altered.
+Default below pillar is available to all nodes by default. Either alter the global in `/srv/pillar/ceph/stack/global.yml` or alter `/srv/pillar/ceph/stack/<cluster_name>/minions/<host>` if specific minion configs should be altered. _Refer to stack pillar doc_
 
 ``` yaml
 monitoring:
@@ -28,3 +28,6 @@ monitoring:
     target_partition:
       node: '1/1'
 ```
+
+* `scrape_interval`: change the scrape interval for various scrape target groups (these groups map to exporters that provide data)
+* `target_partition`: When multiple prometheus instances are deployed it can be desired to partition scrape targets and have some instances scrape only part of all exporter instances (currently this is only implemented for node_exporter targets). Say there're two prometheus instances and the available node_exporter targets should be divided between them. Configure the pillar so that on instance sees `monitoring:prometheus:target_partition:node:'1/2'` while the other sees `monitoring:prometheus:target_partition:node:'2/2`.
