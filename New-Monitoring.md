@@ -12,21 +12,24 @@ monitoring:
     rule_files: []
     scrape_interval:
       ceph: 10
-      node: 10
+      node_exporter: 10
       prometheus: 10
       grafana: 10
     relabel_config:
       ceph: ''
-      node: ''
+      node_exporter: ''
       prometheus: ''
       grafana: ''
     metric_relabel_config:
       ceph: ''
-      node: ''
+      node_exporter: ''
       prometheus: ''
       grafana: ''
     target_partition:
-      node: '1/1'
+      ceph: '1/1'
+      node_exporter: '1/1'
+      prometheus: '1/1'
+      grafana: '1/1'
 ```
 
 * `scrape_interval`: change the scrape interval for various scrape target groups (these groups map to exporters that provide data)
