@@ -96,3 +96,11 @@ You can also trigger Tier 3 tests:
 `@susebot run teuthology deepsea/tier3/all-osd-configs`
 
 Runs Tier 3 all-osd-config tests.
+
+# Where the test code is maintained
+
+The test code consists of the "deepsea.py" teuthology task and associated YAML files. These are maintained in SUSE/ceph.git in the `ses6` and `ses5` branches.
+
+In some cases, DeepSea PRs may require changes to the test code. To facilitate this, the DeepSea PR CI uses different branches - `ses6-deepsea-pr` and `ses5-deepsea-pr`. That way, when a disruptive PR is merged, the test code changes can be merged to these branches to allow DeepSea development to go forward. Since the SES (Devel/Product) CI uses the `ses6` and `ses5` branches, it is not affected by these changes.
+
+Finally, whenever a new DeepSea release is cut and pushed to Devel/Product, any test code changes in `ses6-deepsea-pr` need to be merged into `ses6` at the same time to keep the Devel/Product CI from breaking.
