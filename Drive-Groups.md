@@ -66,7 +66,7 @@ drive_group_default:
   objectstore: bluestore # not implemented (defaulting to bluestore, filestore is deprecated with nautilus )
   encrypted: True # not implemented
   db_slots: 5  # not implemented
-  wal_slots: 1 # if deploying on 3 devices how many wal volumes per db device # not implemented
+  wal_slots: 1 # not implemented
   # and other c-v flags like wal_underprovision_ratio, though this is still being discussed
   # also some keys are only available when others are present ({wal,db}_devices for bluestore, journal_devices for filestore) # not implemented
 ```
