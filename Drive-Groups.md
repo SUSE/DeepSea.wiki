@@ -24,7 +24,7 @@ A very basic example would be:
 
 ``` yaml
 # /srv/salt/ceph/configuration/files/drive_groups.yml
-default:   # <- this is the name of the drive_group (name can be custom)
+default_drive_group_name:   # <- this is the name of the drive_group (name can be custom)
   target: '*'  # <- the target - salt notation can be used 
   data_devices: # <- the type of devices you are applying specs to
     all: true # <- a specification, check below for a full list
@@ -54,7 +54,7 @@ On the next stage.3 invocation those disks will be deployed accordingly.
 
 ### Specification
 ``` yaml
-drive_group_default:
+drive_group_default_name:
   target: *
   data_devices:
     device_spec: arg 
@@ -111,7 +111,7 @@ size: '50G:'
 ``` yaml
 
 # is the drive rotating or not (SSDs and NVMEs don't rotate)
-rotates: 0
+rotational: 0
 
 # if this is present limit the number of drives to this number. 
 limit: 10
@@ -169,9 +169,9 @@ We can improve it by reducing the filters on core properties of the drives:
 drive_group_default:
   target: '*'
   data_devices:
-    rotates: 1
+    rotational: 1
   db_devices:
-    rotates: 0
+    rotational: 0
 ```
 
 Now, we enforce all rotating devices to be declared as 'data devices' and all non-rotating devices will be used as shared_devices (wal, db)
@@ -229,7 +229,7 @@ This can be described with two layouts.
 drive_group:
   target: '*'
   data_devices:
-    rotates: 0
+    rotational: 0
   db_devices:
     model: MC-55-44-XZ
   db_slots: 5 # How many OSDs per DB device
@@ -284,9 +284,9 @@ You can use the 'target' key in the layout to _target_ certain nodes. Salt targe
 drive_group_node_one_to_five:
   target: 'node[1-5]'
   data_devices:
-    rotates: 1
+    rotational: 1
   db_devices:
-    rotates: 0
+    rotational: 0
 ```
 
 followed by:
