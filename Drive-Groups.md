@@ -70,7 +70,7 @@ drive_group_default:
   # and other c-v flags like wal_underprovision_ratio, though this is still being discussed
   # also some keys are only available when others are present ({wal,db}_devices for bluestore, journal_devices for filestore) # not implemented
 ```
-with `{device_spec}` being Either
+with `{device_spec}` being
 
 ### Substring Matching:
 ``` yaml
