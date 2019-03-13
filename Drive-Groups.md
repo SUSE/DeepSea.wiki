@@ -78,7 +78,7 @@ with `{device_spec}` being
 # substring match on the ID_MODEL property of the drive
 model: disk_model_name
 
-# substring match on the MODEL property of the drive
+# substring match on the VENDOR property of the drive
 vendor: disk_vendor_name
 ```
 ### Size Matching:
