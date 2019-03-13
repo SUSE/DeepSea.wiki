@@ -24,12 +24,14 @@ A very basic example would be:
 
 ``` yaml
 # /srv/salt/ceph/configuration/files/drive_groups.yml
-default:   # <- this is the name of the drive_group
+default:   # <- this is the name of the drive_group (name can be custom)
   target: '*'  # <- the target - salt notation can be used 
   data_devices: # <- the type of devices you are applying specs to
     all: true # <- a specification, check below for a full list
 ```
-That would just convert _all_ available drives to OSDs
+Remember to use spaces instead of tabs (YAML).
+
+That would just use _all_ available(to ceph) drives as OSDs.
 
 3. Verify the results
 
