@@ -8,8 +8,10 @@ Default below pillar is available to all nodes by default. Either alter the glob
 
 ``` yaml
 monitoring:
+  alertmanager:
+    config: salt://path/to/config
+    additional_flags: ''
   prometheus:
-    alertmanager_config: salt://path/to/file
     rule_files: []
     scrape_interval:
       ceph: 10
