@@ -12,8 +12,8 @@ monitoring:
     config: salt://path/to/config
     additional_flags: ''
   grafana:
-    ssl_cert: ''
-    ssl_key: ''
+    ssl_cert: False # not present by default
+    ssl_key: False # not present by default
   prometheus:
     rule_files: []
     scrape_interval:
