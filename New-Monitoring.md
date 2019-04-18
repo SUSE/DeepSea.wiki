@@ -11,6 +11,9 @@ monitoring:
   alertmanager:
     config: salt://path/to/config
     additional_flags: ''
+  grafana:
+    ssl_cert: ''
+    ssl_key: ''
   prometheus:
     rule_files: []
     scrape_interval:
