@@ -15,6 +15,8 @@ monitoring:
     ssl_cert: False # not present by default
     ssl_key: False # not present by default
   prometheus:
+    additional_flags: ''
+    alert_relabel_config: []
     rule_files: []
     scrape_interval:
       ceph: 10
@@ -22,15 +24,16 @@ monitoring:
       prometheus: 10
       grafana: 10
     relabel_config:
-      ceph: ''
-      node_exporter: ''
-      prometheus: ''
-      grafana: ''
+      alertmanager: []
+      ceph: []
+      node_exporter: []
+      prometheus: []
+      grafana: []
     metric_relabel_config:
-      ceph: ''
-      node_exporter: ''
-      prometheus: ''
-      grafana: ''
+      ceph: []
+      node_exporter: []
+      prometheus: []
+      grafana: []
     target_partition:
       ceph: '1/1'
       node_exporter: '1/1'
