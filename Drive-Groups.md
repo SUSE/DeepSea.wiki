@@ -19,6 +19,7 @@ The mentioned file is located in `/srv/salt/ceph/configuration/files/drive_group
 
 1. Open the file mentioned above
 2. Fill with a Drive Group spec according to your needs (See (Link to Examples) Examples)
+2.1 When you are not sure about the properties of the disks you can use. `salt-run disks.details`
 
 A very basic example would be:
 
@@ -62,14 +63,27 @@ drive_group_default_name:
     device_spec: arg
   wal_devices:
     device_spec: arg
-  osds_per_device: 1 # number of osd daemons per device. To fully utilize nvme devices multiple osds are required.
-  objectstore: bluestore # not implemented (defaulting to bluestore, filestore is deprecated with nautilus )
-  encrypted: True # not implemented
-  db_slots: 5  # not implemented
-  wal_slots: 1 # not implemented
-  # and other c-v flags like wal_underprovision_ratio, though this is still being discussed
-  # also some keys are only available when others are present ({wal,db}_devices for bluestore, journal_devices for filestore) # not implemented
-```
+  osds_per_device: 1 # number of osd daemons per device. To fully utilize nvme devices multiple osds are required.  # not implemented
+  format: bluestore/filestore (defaults to bluestore)
+  encrypted: True/False (defaults to False)
+  db_slots: 5 (optional)
+  wal_slots: 1 (optional)
+ ```
+
+when using filestore this would look something like this:
+
+``` yaml
+drive_group_default_name:
+  target: *
+  data_devices:
+    device_spec: arg
+  journal_devices:
+    device_spec: arg
+  format: filestore
+  encrypted: True/False (optional)
+  journal_size: '500M' (optional)
+ ```
+
 with `{device_spec}` being
 
 ### Substring Matching:
@@ -113,9 +127,6 @@ size: '50G:'
 # is the drive rotating or not (SSDs and NVMEs don't rotate)
 rotational: 0
 
-# if this is present limit the number of drives to this number. 
-limit: 10
-
 ``` 
 
 The `drive_spec` for `data_devices` may also simply be `all` instead of a yaml structure. This should offer a convenient method to deploy a node while using all available drives to deploy standalone OSDs.
@@ -128,6 +139,18 @@ The `drive_spec` for `data_devices` may also simply be `all` instead of a yaml s
 all: true
 
 ``` 
+
+### Limiter:
+
+When you specified valid filters but want to limit the amount of matching disks you can use the 'limit' directive.
+
+```yaml
+
+# if this is present, limit the number of matching drives to this number. 
+limit: 10
+
+```
+
 
 This new structure is proposed to serve as a declarative way to specify OSD deployments. On a per host basis OSD deployments are defined by the list of devices and their intended use (data, wal, db or journal) and a list of flags for the deployment tools (ceph-volume in this case).
 The Drive Group specification (dg) is intended to be created manually by a user and specifies a group of OSDs that are interrelated (hybrid OSDs that are deployed on solid state and spinners) or share the same deployment options (identical, i.e. same objectstore, same encryption option, ... standalone OSDs)
