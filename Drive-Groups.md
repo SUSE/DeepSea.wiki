@@ -65,7 +65,7 @@ drive_group_default_name:
     device_spec: arg
   block_wal_size: '5G' (optional)
   block_db_size: '5G' (optional)
-  osds_per_device: 1 # number of osd daemons per device. To fully utilize nvme devices multiple osds are required.  # not implemented
+  osds_per_device: 1 # number of osd daemons per device. To fully utilize nvme devices multiple osds are required.
   format: bluestore/filestore (defaults to bluestore)
   encrypted: True/False (defaults to False)
   db_slots: 5 (optional)
