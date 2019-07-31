@@ -17,12 +17,14 @@ lives in branch `SES4`. For this version we used tags starting with `v0.7.x`
 
 lives in branch `SES5`. For this version we used tags starting with `v0.8.x`
 
-The current(2018-10) master gets tagged with `v0.9.x` which will eventually be it's own release.
+**S**USE **E**nterprise **S**torage version 6
+
+lives in branch `SES6`. For this version we used tags starting with `v0.9.x`
 
 
 ## Creating a Release
 
-There are 'package' branches for each of the major DeepSea versions (`SES5-package`, `SES4-package`).
+There are 'package' branches for each of the major DeepSea versions (`SES5-package`, `SES4-package`, `SES6-package`).
 When a package needs to be built, the branch will be updated with the desired commits and a tag will be applied at its tip. Following the 'package' branch approach make releases 'trackable' and helps to avoid history rewrites in case of a slide-in.
 
 ### Workflow 
